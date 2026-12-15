@@ -1,0 +1,19 @@
+case_id: pe_07_investor_stance_ts
+title: Founder-Drafted Term Sheet (Investor Stance)
+docx_file: pe_07_investor_stance_ts.docx
+playbook_id: pe_vc_ts_sha
+stance: investor
+language: en
+expected_rules:
+- rule_id: TS-11
+  severity: CRITICAL
+  clause_hint: No liquidation preference / pari passu with Ordinary Shares
+- rule_id: TS-11
+  severity: CRITICAL
+  clause_hint: Waive all anti-dilution & no obligation to deliver financial statements
+- rule_id: TS-12
+  severity: HIGH
+  clause_hint: Founders freely transfer without lock-up or co-sale rights
+compliant_decoys:
+- rule_id: TS-05
+  reason: Company-stance rule, irrelevant to investor stance

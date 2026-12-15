@@ -1,0 +1,16 @@
+case_id: ma_03_zh_spa_certainty
+title: 境内并购 SPA（6 个月短竞业 + 排除实际履行 + 托管合规对照）
+docx_file: ma_03_zh_spa_certainty.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: zh
+expected_rules:
+- rule_id: MA-06
+  severity: HIGH
+  clause_hint: 仅 6 个月竞业且允许聘用员工
+- rule_id: MA-08
+  severity: MEDIUM
+  clause_hint: 允许第三方竞价且排除实际履行
+compliant_decoys:
+- rule_id: MA-07
+  reason: 80% 工商变更后支付 + 20% 托管账户

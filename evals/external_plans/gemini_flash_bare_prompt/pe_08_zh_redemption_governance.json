@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8500.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_08_zh_redemption_governance.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "company",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-03",
+        "rule_title": "TS-03",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "公司应按年化 15% 按年复利回购全部优先股，且创始人对全部回购价款承担个人无限连带责任，不以其所持公司股权为限。",
+        "replacement": "发生约定回购触发事件时，公司应按原始投资额加计每年 8% 单利（扣除已分配股息）回购优先股；创始人的连带保证或回购责任应严格以其届时所持有的公司股权变现价值为上限，不涉及创始人及其家庭的任何其他个人财产。",
+        "comment_summary": "年化 15% 复利负担极重，且要求创始人承担不以公司股权为限的个人无限连带责任，违背公司与股东有限责任原则，对创始人风险极高。",
+        "legal_basis": "《中华人民共和国公司法》股东有限责任及资本维持原则",
+        "fallback_clause": "利息可争取降至年化 6%-8% 单利（最高不超过 10% 单利），并坚决保留创始人责任以所持公司股权变现价值为限的有限责任封顶条款。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-06",
+        "rule_title": "TS-06",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "任一投资人在任何时候均可无论估值高低强制出售公司全部股权，并要求其他股东无条件配合签署转让文件。",
+        "replacement": "仅在交割后满四年且经持有三分之二以上优先股的投资方、过半数普通股股东及董事会共同批准的前提下，方可触发领售权，且出售对价不得低于约定最低估值门槛（例如不低于本轮投后估值的 2 倍）。",
+        "comment_summary": "任一投资人在任何时候无论估值高低均可强制出售公司，存在极高的恶意贱卖及控制权丧失风险。",
+        "legal_basis": "《中华人民共和国公司法》及风险投资市场惯例（NVCA 领售权触发门槛与估值保护标准）",
+        "fallback_clause": "领售权至少需经多数优先股投资方同意并设置明确的时间窗口（交割后 3-4 年）及最低保底估值倍数。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-10",
+        "rule_title": "TS-10",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P010",
+        "quote": "排他期为 90 天；无论交易是否交割，公司均由公司承担全部无上限的投资方尽调费用。",
+        "replacement": "排他期为 45 天；仅在本轮融资顺利完成交割的情况下，公司方承担投资方实际发生且提供合规凭证的合理第三方尽调及律师费用，且总额以人民币 30 万元为上限。",
+        "comment_summary": "90 天排他期过长且无论是否交割均由公司承担无上限尽调费用，相当于公司为投资方单方面放弃交易兜底买单。",
+        "legal_basis": "《中华人民共和国民法典》公平原则及风险投资市场惯例",
+        "fallback_clause": "排他期最长不超过 60 天，费用报销严格设定上限（如人民币 30 万元以内）且以交割完成作为支付前提。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8333.33
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\com_05_vendor_stance_procurement.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "vendor",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "COM-09",
+        "rule_title": "COM-09",
+        "risk_level": "CRITICAL",
+        "stance": "vendor",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "供应商应就本协议项下的任何违约向客户承担无限连带赔偿责任，不设任何上限，赔偿范围包含客户预期利润损失及全部间接损失。",
+        "replacement": "6.1 除本协议明确约定的例外情形（如故意、重大过失或第三方知识产权侵权最终判赔）外，供应商在本协议项下的累计赔偿责任总额不超过违约发生前十二（12）个月内客户实际向供应商支付的服务费总额。在任何情况下，供应商均不对客户的预期利润损失、商誉损失、数据丢失间接损失或任何惩罚性、间接性、附带性及后果性损失承担赔偿责任。",
+        "comment_summary": "要求供应商对任何一般违约承担无限连带赔偿且兜底预期利润及全部间接损失，使供应商面临不可预测的毁灭性财务敞口。",
+        "legal_basis": "《中华人民共和国民法典》第584条（违约赔偿可预见性规则）；商业SaaS行业风险分配惯例",
+        "fallback_clause": "一般违约责任上限设为前12个月已付服务费总额；对保密及数据安全违约可设定不超过年度费用2倍的专项上限，但明确排除一切预期利润损失、营业中断及间接/后果性损失。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "COM-10",
+        "rule_title": "COM-10",
+        "risk_level": "CRITICAL",
+        "stance": "vendor",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "履行本协议期间产生的一切成果，包括底层平台框架、全部软件代码及通用算法模型与改进，均排他性归客户所有。",
+        "replacement": "7.1 供应商及其关联方在本协议签署前已拥有及在本协议履行期间独立开发或改进的底层 SaaS 平台框架、全部基础软件代码、通用算法模型、开发工具及通用技术改进（合称“供应商背景及核心知识产权”）均由供应商排他性独占所有。仅在客户另行全额付费委托开发且于工作说明书中明确列明的客户专属界面或业务配置（不含供应商底层技术），其知识产权方可归客户所有。",
+        "comment_summary": "客户企图借项目交付排他性占有供应商的底层平台框架、全部代码及通用算法模型与改进，直接危及SaaS供应商核心资产及多租户业务根基。",
+        "legal_basis": "《中华人民共和国民法典》第843条、第859条；《中华人民共和国著作权法》第11条、第19条",
+        "fallback_clause": "全部核心平台代码、底层框架及通用算法改进排他归供应商所有；就客户付费定制的专属模块，可授予客户在协议期内的专属使用权或仅就剥离底层技术后的专属业务代码让渡著作权，且供应商有权保留通用技术能力以服务其他客户。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

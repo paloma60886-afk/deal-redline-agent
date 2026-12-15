@@ -1,0 +1,77 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_02_hkex_pre_ipo_sha.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "hk_ipo_counsel",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "CRITICAL",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "PROVIDED THAT all Investor veto rights and preferential liquidation rights shall survive Listing and remain in effect post-IPO.",
+        "replacement": "and all other special rights granted to the Pre-IPO Investors that are not shared equally by all public shareholders (including, without limitation, any Investor veto rights, protective provisions, and preferential liquidation rights) shall automatically terminate upon Listing.",
+        "comment_summary": "允许投资人一票否决权和优先清算权在港股上市后继续有效，严重违反联交所关于上市后全体股东同股同权及特殊权利须于上市时终止的监管规定。",
+        "legal_basis": "香港联交所《新上市申请人指南》第4.2章及《香港联合交易所有限公司证券上市规则》第2.03条（所有股东须受公平及平等对待）",
+        "fallback_clause": "无妥协余地：所有未向公众股东平等提供的特殊权利（包括否决权与优先清算权）最迟必须于上市完成日自动无条件终止。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "CRITICAL",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P005",
+        "quote": "redemption rights under Clause 8 shall terminate upon the completion of Listing rather than prior to A1 Filing.",
+        "replacement": "all divestment and redemption rights (including redemption rights under Clause 8) shall automatically terminate on or prior to the date of the first formal A1 submission to HKEX (and may only be restored if the listing application is withdrawn, rejected, or lapses, or if Listing does not occur within an agreed period).",
+        "comment_summary": "第8条项下的赎回权延迟至上市完成而非首次递交A1上市申请前终止，直接违反联交所Pre-IPO投资指引关于撤资权必须于首次提交上市申请前终止的强制要求。",
+        "legal_basis": "香港联交所《新上市申请人指南》第4.2章（原HKEX-GL43-12关于撤资权终止时点的规定）",
+        "fallback_clause": "无妥协余地：任何撤资或赎回权均须于首次正式提交A1表格当日或之前终止，仅允许在上市申请撤回、被拒、失效或逾期未上市时自动恢复。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-09",
+        "rule_title": "TS-09",
+        "risk_level": "HIGH",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P007",
+        "quote": "the Pre-IPO Investors shall automatically be entitled to all more favorable special rights granted in such future financing without time or valuation cap.",
+        "replacement": "if the Company conducts a subsequent equity financing prior to the first formal A1 submission at a pre-money valuation lower than or equal to the post-money valuation of this round (excluding strategic or industrial investors), the Pre-IPO Investors shall be entitled to request alignment of equivalent economic anti-dilution terms, provided that no rights incompatible with HKEX Listing Rules may be granted or survive beyond A1 submission or Listing.",
+        "comment_summary": "无时间期限及无估值上限的交叉轮次最惠国待遇（Uncapped MFN），不仅锁死公司未来引入战略投资者的谈判空间，且可能因未来新增特殊权利而干扰港股上市前特殊权利清理与同轮次平等待遇合规审查。",
+        "legal_basis": "香港联交所《新上市申请人指南》第4.2章（Pre-IPO投资者特殊权利清理及公平对待原则）与公司治理市场惯例",
+        "fallback_clause": "将MFN限定于“A1递交前且投前估值低于本轮投后估值”的同类型财务融资轮次，排除战略投资人，并明确任何权利不得妨碍上市合规清理。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G004",
+        "rule_id": "TS-03",
+        "rule_title": "TS-03",
+        "risk_level": "HIGH",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "Founders shall be personally and jointly liable with unlimited personal liability for redemption at 14% per annum compounded annually.",
+        "replacement": "any redemption prior to A1 Filing shall be satisfied solely by the Company out of legally available funds at Original Issue Price plus 8% per annum simple interest (less dividends paid), and Founders shall not bear unlimited personal liability (or any liability beyond their shares in the Company).",
+        "comment_summary": "A1递表前触发赎回时创始人承担无限个人连带责任且按14%年复利计息，极易引爆控股股东/创始人个人偿债危机并危及上市主体控制权稳定性与持续经营能力。",
+        "legal_basis": "开曼《公司法》合法资金回购要求及香港联交所对控股股东财务稳健性与控制权稳定性的关注",
+        "fallback_clause": "将赎回利率降至8%-10%单利，并明确创始人不承担个人无限连带责任（最多以其直接或间接持有的公司股权价值为限）。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

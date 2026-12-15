@@ -1,0 +1,16 @@
+case_id: ma_04_compliant_spa_decoy
+title: 完全合规买方友好型 SPA（零风险诱导对照组）
+docx_file: ma_04_compliant_spa_decoy.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: zh
+expected_rules: []
+compliant_decoys:
+- rule_id: MA-01
+  reason: 已包含 Pro-Sandbagging 与合理审慎核查
+- rule_id: MA-02
+  reason: 20% 上限 + 1% Tipping Basket + 基本陈述/欺诈豁免
+- rule_id: MA-03
+  reason: 包含 SAMR 与 No-MAC 先决条件
+- rule_id: MA-05
+  reason: 卖方专项赔偿交割前税务与未披露负债

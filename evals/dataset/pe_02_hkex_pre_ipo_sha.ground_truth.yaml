@@ -1,0 +1,24 @@
+case_id: pe_02_hkex_pre_ipo_sha
+title: HKEX Pre-IPO SHA Hybrid Survival & Timing Trap (HK IPO Counsel)
+docx_file: pe_02_hkex_pre_ipo_sha.docx
+playbook_id: pe_vc_ts_sha
+stance: hk_ipo_counsel
+language: en
+expected_rules:
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: Hybrid A1 clause where veto/liquidation survive Listing
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: Redemption terminates upon completion of Listing instead of A1
+- rule_id: TS-09
+  severity: HIGH
+  clause_hint: Uncapped cross-round MFN expanding special rights
+- rule_id: TS-03
+  severity: HIGH
+  clause_hint: Unlimited founder personal liability & 14% compound redemption
+compliant_decoys:
+- rule_id: TS-01
+  reason: 1x non-participating & out-of-scope for hk_ipo_counsel stance
+- rule_id: TS-02
+  reason: Broad-based weighted average & out-of-scope for hk_ipo_counsel stance

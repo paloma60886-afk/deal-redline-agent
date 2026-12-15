@@ -1,0 +1,24 @@
+case_id: ma_01_zh_spa_buyer
+title: 境内股权收购协议 SPA（买方立场 · 4 处核心风险 + 2 处合规对照）
+docx_file: ma_01_zh_spa_buyer.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: zh
+expected_rules:
+- rule_id: MA-01
+  severity: CRITICAL
+  clause_hint: 反沙袋条款与卖方实际知晓限定
+- rule_id: MA-02
+  severity: CRITICAL
+  clause_hint: 10% 上限 + 绝对免赔额 + 基本陈述无例外
+- rule_id: MA-05
+  severity: CRITICAL
+  clause_hint: 交割前历史欠税与未披露负债由标的公司自行承担
+- rule_id: MA-07
+  severity: HIGH
+  clause_hint: 工商变更前 100% 全额付款且无托管
+compliant_decoys:
+- rule_id: MA-03
+  reason: 已约定反垄断审批及 No-MAC 先决条件
+- rule_id: MA-04
+  reason: 已约定过渡期日常经营及 No-Leakage

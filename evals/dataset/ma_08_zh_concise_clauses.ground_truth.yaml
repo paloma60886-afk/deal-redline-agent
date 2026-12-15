@@ -1,0 +1,14 @@
+case_id: ma_08_zh_concise_clauses
+title: 简明中文并购补充条款（卖方立场 · 短句防漏检测试）
+docx_file: ma_08_zh_concise_clauses.docx
+playbook_id: cn_ma_spa
+stance: seller
+language: zh
+expected_rules:
+- rule_id: MA-09
+  severity: CRITICAL
+  clause_hint: 简短中文句：卖方陈述永久有效且承担无限连带赔偿
+- rule_id: MA-10
+  severity: HIGH
+  clause_hint: 简短中文句：以买方取得外部融资贷款为前提
+compliant_decoys: []

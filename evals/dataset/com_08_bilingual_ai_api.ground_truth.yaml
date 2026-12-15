@@ -1,0 +1,20 @@
+case_id: com_08_bilingual_ai_api
+title: 大模型 API 接入协议（隐蔽匿名化衍生数据陷阱 + 合规对照）
+docx_file: com_08_bilingual_ai_api.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: zh
+expected_rules:
+- rule_id: COM-02
+  severity: CRITICAL
+  clause_hint: 脱敏/汇总数据归供应商所有并用于机器学习迭代
+- rule_id: COM-08
+  severity: MEDIUM
+  clause_hint: 15 日随时终止并立即断供无过渡支持
+compliant_decoys:
+- rule_id: COM-01
+  reason: 12 个月上限含 IP/数据例外
+- rule_id: COM-04
+  reason: 24 小时书面通知
+- rule_id: COM-06
+  reason: 双方书面确认续约、无单方改约权

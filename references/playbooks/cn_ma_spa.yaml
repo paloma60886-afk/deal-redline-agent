@@ -1,0 +1,271 @@
+playbook_id: cn_ma_spa
+name: 境内并购股权转让协议（SPA）审查手册
+name_en: PRC M&A Share Purchase Agreement (SPA) Playbook
+version: "1.0.0"
+jurisdiction: PRC
+languages:
+  - zh
+  - en
+supported_stances:
+  - buyer
+  - seller
+
+rules:
+  - rule_id: MA-01
+    title: 反沙袋条款与过度知识限定（买方求偿障碍）
+    title_en: Anti-Sandbagging & Over-Broad Knowledge Qualifier
+    category: Representations & Sandbagging
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: CRITICAL
+    legal_basis: 《民法典》第 500 条（缔约过失）、第 577 条（违约责任）及境内并购交易沙袋条款（Pro-Sandbagging）惯例
+    description: 卖方在 SPA 中植入“反沙袋条款（Anti-Sandbagging）”，约定买方在尽职调查中已知悉或“应当知晓”的任何违约或披露瑕疵均不得索赔；或将核心陈述与保证过度限定为“就卖方实际知晓（actual knowledge）”，架空买方尽调与交割后索赔权。
+    walk_away_redline: 坚决拒绝反沙袋条款，买方基于陈述与保证的索赔权不得因交割前尽职调查或知悉而受限；卖方知识限定须包含合理审慎核查义务（due inquiry）。
+    primary_revision_guidance: 修改为明确“允许沙袋（Pro-Sandbagging）”条款，并要求卖方“知晓”定义包含对标的公司及核心管理层进行合理审慎核查后应当知晓的情形（constructive knowledge / due inquiry）。
+    fallback_guidance: 若卖方坚决拒绝完全 Pro-Sandbagging，可约定仅对“卖方在正式《披露函》（Disclosure Schedule）中以特定、准确、无误导方式明确列明的事项”免责，未书面披露的事项无论买方尽调是否接触均不影响索赔。
+    suggested_redline_zh: 买方依据本协议向卖方提出违约或赔偿主张的权利，不因买方或其顾问在交割前开展的任何尽职调查、审阅资料或实际/推定知晓相关事实而受到任何限制、放弃或减损（允许沙袋/Pro-Sandbagging）。本协议所称“卖方知晓”指卖方及标的公司核心管理人员经合理审慎核查后实际知晓或应当知晓的事项。
+    suggested_redline_en: "Buyer's right to indemnification or other remedies based on Seller's representations and warranties shall not be affected by any due diligence investigation conducted by or knowledge (actual or constructive) acquired by Buyer prior to Closing (Pro-Sandbagging). References to Seller's knowledge shall include knowledge after due and reasonable inquiry."
+    fallback_redline_zh: 除卖方已在交割前正式签署的《披露函》中以具体、清晰方式书面披露的特定事项外，买方在尽职调查中获得的信息不影响其就卖方违反陈述与保证请求赔偿的权利。
+    fallback_redline_en: "Except for matters specifically and fairly disclosed in the Disclosure Schedule, no investigation or knowledge of Buyer shall limit Buyer's indemnification rights."
+    requires_any_context:
+      - "(?:sandbag|知识限定|知晓|尽职调查|due diligence|陈述与保证|representations|disclosure)"
+    trigger_patterns:
+      - "(?:anti[- ]sandbagging|反沙袋|不得.{0,24}(?:提出|请求|主张).{0,15}赔偿|waive(?:s|d)?\\s+(?:any\\s+)?(?:claim|indemnification).{0,30}(?:known|due diligence|investigat))"
+      - "(?:actual\\s+knowledge\\s+only|solely\\s+to\\s+seller'?s\\s+actual\\s+knowledge|仅以.{0,12}(?:卖方|转让方).{0,8}实际知晓为限|无需.{0,12}(?:进行|承担).{0,10}(?:核查|调查))"
+      - "(?:已知晓或应当知晓.{0,24}(?:视同|视为).{0,12}放弃|known\\s+or\\s+should\\s+have\\s+known.{0,25}barred)"
+    safe_patterns:
+      - "(?:pro[- ]sandbagging|允许沙袋|不因.{0,20}尽职调查.{0,20}受.{0,6}限|not\\s+be\\s+affected\\s+by\\s+any\\s+(?:due\\s+diligence|investigation|knowledge))"
+      - "(?:due\\s+(?:and\\s+reasonable\\s+)?inquiry|合理审慎核查后(?:实际知晓或)?应当知晓)"
+
+  - rule_id: MA-02
+    title: 赔偿上限过低、高额免赔额及基本陈述/欺诈未豁免
+    title_en: Low Indemnity Cap, Deductible Basket & Missing Fundamental/Fraud Carve-Outs
+    category: Indemnification & Liability
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: CRITICAL
+    legal_basis: 《民法典》第 506 条（造成对方人身损害或因故意、重大过失造成财产损失的免责条款无效）及并购交易赔偿分层惯例
+    description: 卖方将全部违约赔偿总额上限压低至交易对价的 5%–10%，设置不可回溯的高额免赔额（Deductible Basket），且未对权属/授权等“基本陈述（Fundamental Warranties）”及故意欺诈（Fraud）设置豁免，违背风险分配底线且部分条款存在法定无效风险。
+    walk_away_redline: 欺诈、故意违约及权属/授权等基本陈述与保证绝对不得适用低额赔偿上限与起赔门槛（Basket）。
+    primary_revision_guidance: 实行分层赔偿架构：一般商业陈述上限不低于交易总价的 20%–30%，基本陈述及税负兜底上限为交易总价的 100%，欺诈/故意违约无上限；起赔门槛设为 0.5%–1% 的起赔点（Tipping Basket，达到后全额赔付）。
+    fallback_guidance: 一般陈述上限最低不低于交易对价的 15%，起赔门槛（Tipping Basket）最高不超过 1%，但基本陈述（100%）与欺诈（无上限）绝不退让。
+    suggested_redline_zh: 卖方就一般商业陈述与保证承担的累计赔偿上限为交易总价的百分之二十（20%）；起赔门槛（Tipping Basket）为交易总价的百分之一（1%），累计损失达到该门槛时卖方应从第一元起全额赔偿。但前述上限及起赔门槛不适用于基本陈述与保证（权属、主体资格与有效授权，上限为交易总价的 100%）、交割前税务兜底以及卖方的欺诈或故意违约（均无赔偿上限）。
+    suggested_redline_en: "Seller's aggregate liability for general warranties shall be capped at 20% of the Purchase Price, subject to a 1% tipping basket (recoverable from the first dollar once exceeded). Neither the cap nor the basket shall apply to Fundamental Warranties (capped at 100% of Purchase Price), pre-closing tax indemnities, or fraud/willful misconduct (uncapped)."
+    fallback_redline_zh: 一般商业陈述累计赔偿上限为交易总价的百分之十五（15%），起赔门槛为 1%（Tipping Basket）；基本陈述上限为交易总价的 100%，欺诈及故意违约不受任何上限限制。
+    fallback_redline_en: "General warranty cap at 15% of Purchase Price with a 1% tipping basket; Fundamental Warranties capped at 100% and fraud uncapped."
+    requires_any_context:
+      - "(?:indemnif|liability\\s+cap|basket|deductible|赔偿上限|累计赔偿|免赔额|起赔|基本陈述|fundamental)"
+    trigger_patterns:
+      - "(?:aggregate\\s+liability|total\\s+indemnification|累计赔偿(?:责任)?上限).{0,60}(?:5%|10%|百分之五|百分之十)(?!\\d)"
+      - "(?:deductible\\s+basket|true\\s+deductible|绝对免赔额|起赔额.{0,20}仅就超过部分|only\\s+for\\s+losses\\s+in\\s+excess)"
+      - "(?:including\\s+fundamental|even\\s+for\\s+fraud|no\\s+carve[- ]out|包括基本陈述|涵盖.{0,12}欺诈|均适用本上限|无任何例外)"
+    safe_patterns:
+      - "(?:tipping\\s+basket|first\\s+dollar|从第一元起|全额赔偿)"
+      - "(?:(?<!no\\s)(?<!without\\s)(?<!no\\sany\\s)carve[- ]out|shall\\s+not\\s+apply\\s+to.{0,40}fundamental|不适用于基本陈述|欺诈.{0,15}无(?:赔偿)?上限|fraud.{0,20}uncapped)"
+
+  - rule_id: MA-03
+    title: 交割先决条件缺失（MAC / 经营者集中及监管审批）
+    title_en: Missing Conditions Precedent (MAC, Antitrust / SAMR & Third-Party Consents)
+    category: Closing Conditions
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: HIGH
+    legal_basis: 《反垄断法》第 25–26 条及《国务院关于经营者集中申报标准的规定》；《民法典》第 158 条附生效/履行条件条款
+    description: 协议约定签署即交割或仅以买方付款作为唯一交割条件，未将反垄断经营者集中审批（SAMR）、外资/行业监管批准、关键商业合同控制权变更同意（CoC）及无重大不利变化（No-MAC）列为买方交割先决条件，买方可能被迫接盘已遭重创或违法交割的标的。
+    walk_away_redline: 涉及法定经营者集中申报或行业前置审批的交易，严禁在取得批准前强行交割（Gun-Jumping 风险）；必须设置 No-MAC 先决条件。
+    primary_revision_guidance: 明确买方交割义务以取得全部必需政府审批（含反垄断申报批准）、关键第三方同意、卖方核心陈述持续真实准确以及未发生重大不利变化（MAC）为前提。
+    fallback_guidance: 对非核心第三方同意可转为“交割后合理努力配合取得”或与尾款释放挂钩，但法定监管审批与 No-MAC 不可豁免。
+    suggested_redline_zh: 买方履行交割义务应以下列先决条件全部满足或经买方书面豁免为前提：（一）已取得国家市场监督管理总局（SAMR）经营者集中反垄断审查批准（如适用）及全部必需的政府监管审批；（二）已取得核心商业合同及融资协议项下的控制权变更书面同意；（三）自签署日至交割日未发生任何重大不利变化（MAC）；（四）卖方全部陈述与保证在交割日仍真实、准确且完整。
+    suggested_redline_en: "Buyer's obligation to close is conditioned upon: (a) receipt of all required regulatory approvals including SAMR merger control clearance (if applicable); (b) third-party change-of-control consents for material contracts; (c) absence of any Material Adverse Change (MAC) between signing and Closing; and (d) Seller's warranties remaining true and accurate at Closing."
+    fallback_redline_zh: 买方交割以取得法定政府及反垄断审批、未发生重大不利变化（MAC）及卖方基本陈述在交割日真实准确为先决条件；非核心第三方同意可作为交割后承诺并与尾款托管释放挂钩。
+    fallback_redline_en: "Closing conditioned on statutory/SAMR approvals, No-MAC, and Fundamental Warranties; non-material third-party consents may be post-closing covenants tied to escrow release."
+    requires_any_context:
+      - "(?:closing|condition(?:s)?\\s+precedent|交割|先决条件|反垄断|经营者集中|MAC|重大不利变化)"
+    trigger_patterns:
+      - "(?:unconditional\\s+obligation\\s+to\\s+close|sole\\s+condition\\s+(?:is|being)\\s+payment|无条件.{0,12}交割|唯一.{0,10}先决条件.{0,10}付款)"
+      - "(?:without\\s+(?:any\\s+)?(?:antitrust|regulatory|SAMR|MAC)\\s+condition|无需.{0,16}(?:反垄断|经营者集中|监管|审批|MAC)|即便发生重大不利变化.{0,15}仍须交割)"
+      - "(?:waive(?:s)?\\s+(?:all|any)\\s+closing\\s+conditions|买方放弃全部交割先决条件)"
+    safe_patterns:
+      - "(?:conditioned\\s+upon.{0,50}(?:regulatory|SAMR|antitrust|MAC)|以.{0,30}(?:经营者集中|反垄断|政府.{0,8}审批|重大不利变化|MAC).{0,20}为(?:交割)?先决条件)"
+
+  - rule_id: MA-04
+    title: 过渡期价值漏出与日常经营约束缺失（Interim Leakage）
+    title_en: Missing Interim Period No-Leakage & Ordinary Course Covenants
+    category: Interim Covenants
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: HIGH
+    legal_basis: 《公司法》（2023 修订）第 20–21 条（禁止股东滥用权利损害公司利益）、第 180 条忠实勤勉义务及并购过渡期锁箱/无漏出（No-Leakage）惯例
+    description: 签署日至交割日的过渡期内，未禁止卖方突击分红、关联方资金拆借、高额奖金发放、低价处置核心资产或新增大额对外担保，可能导致买方交割时面对空壳公司或净资产大幅缩水。
+    walk_away_redline: 过渡期内禁止任何未经买方书面同意的关联方资金往来、分红、减资及非日常经营重大交易，违约漏出金额须在交割对价中等额扣减或全额返还。
+    primary_revision_guidance: 增加过渡期日常经营承诺（Ordinary Course）与“无价值漏出（No-Leakage）”条款，列明需买方事先书面同意的重大事项负面清单，并约定违规漏出直接从交易对价中扣减。
+    fallback_guidance: 允许标的公司按过往一贯标准支付正常员工薪酬及已到期日常经营应付款，其余资本性支出（超过约定金额阈值）须经买方书面批准。
+    suggested_redline_zh: 自签署日至交割日的过渡期内，卖方应促使标的公司仅按过往一贯的日常正常经营方式开展业务，并承诺不发生任何价值漏出（No-Leakage），未经买方事先书面同意不得宣派或支付股息、向卖方或其关联方拆借资金/支付管理费、处置核心资产、新增对外担保或大幅提高高管薪酬。如发生任何违规价值漏出，买方有权直接从应付交易价款中等额扣减或要求卖方连带返还。
+    suggested_redline_en: "During the interim period, Seller shall cause the Target to operate strictly in the ordinary course consistent with past practice and ensure zero Leakage (no dividends, related-party transfers, asset disposals, guarantees, or extraordinary bonuses without Buyer's prior written consent). Any Leakage shall be deducted dollar-for-dollar from the Purchase Price."
+    fallback_redline_zh: 过渡期内标的公司应维持日常正常经营，未经买方书面同意不得分红、开展非公允关联交易、处置重大资产或新增单笔超过 50 万元的资本性支出及担保；违规漏出由卖方等额赔偿。
+    fallback_redline_en: "Target shall operate in the ordinary course; dividends, related-party transfers, and capex/guarantees above RMB 500,000 require Buyer's written consent, with dollar-for-dollar indemnity for Leakage."
+    requires_any_context:
+      - "(?:interim\\s+period|between\\s+signing\\s+and\\s+closing|ordinary\\s+course|leakage|过渡期|签署日至交割日|分红|日常经营)"
+    trigger_patterns:
+      - "(?:free\\s+to\\s+declare\\s+dividends|unrestricted\\s+(?:distributions|management)|自由.{0,12}分红|自主决定.{0,12}(?:处置|担保|关联交易))"
+      - "(?:no\\s+restrictions\\s+during\\s+(?:the\\s+)?interim|不受.{0,12}买方.{0,10}限制|无需.{0,12}买方同意.{0,16}(?:分红|借款|处置|担保))"
+      - "(?:seller\\s+may\\s+extract\\s+cash|转出.{0,10}账面现金|清零.{0,10}未分配利润)"
+    safe_patterns:
+      - "(?:no[- ]leakage|ordinary\\s+course\\s+consistent\\s+with\\s+past\\s+practice|不得.{0,20}(?:宣派|支付).{0,10}股息|不发生任何价值漏出|未经买方事先书面同意不得)"
+
+  - rule_id: MA-05
+    title: 交割前税务与未披露历史负债兜底缺失
+    title_en: Missing Pre-Closing Tax & Undisclosed Liabilities Indemnity
+    category: Tax & Historical Liabilities
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: CRITICAL
+    legal_basis: 《税收征收管理法》、国家税务总局公告 2014 年第 67 号（股权转让所得个税）及 2015 年第 7 号公告（间接转让企业所得税）
+    description: 约定交割前产生但交割后才被追缴的历史欠税、社保公积金补缴、未决诉讼或未披露表外负债由标的公司自行承担，且买卖双方各自承担的股权转让交易税费约定不清，导致买方在交割后为卖方历史经营周期埋单。
+    walk_away_redline: 交割日前对应期间的全部历史税务、社保合规瑕疵及未披露或有负债，必须由卖方作为专项赔偿（Specific Indemnity）全额兜底，不受一般赔偿门槛限制。
+    primary_revision_guidance: 增加专项赔偿条款：卖方对交割日前标的公司全部税费、社保公积金欠缴、行政处罚及未披露历史负债承担无门槛专项赔偿责任；明确双方依法各自承担股权转让所得对应税费，并配合完成税局完税/备案手续。
+    fallback_guidance: 卖方对历史社保公积金补缴可约定以买方交割后主动发起的抽查外、被监管部门强制追缴或员工主张时的实际损失为准全额赔付，历史税款及未披露负债无条件全额赔付。
+    suggested_redline_zh: 卖方同意作为独立专项赔偿责任（Specific Indemnity）向买方及标的公司全额赔偿因交割日或交割日前的事实或期间所产生的全部历史税款补缴及滞纳金、社保与住房公积金欠缴、未决或潜在诉讼/行政处罚及任何未披露表外负债，该等专项赔偿不受一般起赔门槛（Basket）或一般陈述上限的限制。本次股权转让所涉各项税费由双方依据中国税法各自承担并依法申报缴纳。
+    suggested_redline_en: "Seller shall provide a dedicated Specific Indemnity (not subject to the general basket or cap) for all pre-closing taxes, social insurance/housing fund shortfalls, administrative penalties, and undisclosed historical liabilities of the Target. Transfer taxes shall be borne and filed by each party in accordance with applicable PRC tax law."
+    fallback_redline_zh: 卖方对交割日前产生的历史欠税、未披露债务及监管追缴的社保公积金差额承担专项全额赔偿责任（不受 Basket 限制）；双方依法各自承担股权转让所得税费。
+    fallback_redline_en: "Specific indemnity by Seller for pre-closing taxes, undisclosed liabilities, and regulator-enforced social benefit shortfalls, free from general basket limits."
+    requires_any_context:
+      - "(?:tax|taxation|social\\s+insurance|undisclosed\\s+liabilit|税务|欠税|税费|社保|未披露.{0,6}负债|历史负债|或有负债)"
+    trigger_patterns:
+      - "(?:target\\s+(?:company\\s+)?shall\\s+(?:solely\\s+)?bear\\s+all\\s+pre[- ]closing\\s+tax|由标的公司自行承担.{0,20}(?:历史|交割前).{0,10}(?:税|债务|负债))"
+      - "(?:buyer\\s+assumes\\s+(?:all\\s+)?(?:historical|pre[- ]closing)|买方(?:承接|承担).{0,16}(?:历史|交割前|未披露).{0,10}(?:税|债务|负债|社保))"
+      - "(?:seller\\s+shall\\s+have\\s+no\\s+liability\\s+for\\s+pre[- ]closing\\s+tax|卖方不对交割前.{0,12}(?:税务|未披露负债).{0,10}负责)"
+    safe_patterns:
+      - "(?:specific\\s+indemnit|专项赔偿|卖方.{0,18}全额赔偿.{0,20}(?:交割前|历史).{0,12}税|seller\\s+shall\\s+indemnify.{0,30}pre[- ]closing\\s+tax)"
+
+  - rule_id: MA-06
+    title: 交割后竞业禁止与核心人员不挖角缺失
+    title_en: Missing Post-Closing Non-Compete & Non-Solicitation
+    category: Post-Closing Protection
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: HIGH
+    legal_basis: 《民法典》合同编意思自治原则（股东转让股权并购项下的商事竞业限制属于商事合同义务，不受《劳动合同法》第 24 条 2 年期限及经济补偿金强制限制）
+    description: 卖方套现离场后未受交割后竞业禁止及不挖角（Non-Solicitation）约束，或将竞业期限制为过短（如 6 个月/1 年），极易导致卖方另起炉灶带走标的公司核心客户、技术团队与商业秘密。
+    walk_away_redline: 创始人/实控人卖方必须承担不少于交割后 3–5 年的商事竞业禁止与禁止挖角义务。
+    primary_revision_guidance: 明确卖方及其关联方自交割日起三（3）至五（5）年内不得从事与标的公司主营业务构成竞争的业务，且不得招揽、雇佣或诱导标的公司核心员工、客户及供应商离职或终止合作。
+    fallback_guidance: 竞业期限最低不得少于交割后三（3）年；若卖方确有已公开披露的存续非核心关联业务，仅可对明确列明的特定存续业务予以豁免。
+    suggested_redline_zh: 自交割日起三（3）年内，卖方及其实际控制人、关联方不得直接或间接在中国境内外投资、经营、管理或协助任何与标的公司主营业务相同或构成实质性竞争的业务，亦不得直接或间接招揽、诱导或雇佣标的公司核心员工，或劝诱核心客户、供应商终止与标的公司的合作关系（本条属商事股权转让对价的一部分，无需买方另行支付竞业补偿金）。
+    suggested_redline_en: "For three (3) years following Closing, Seller and its Affiliates shall not directly or indirectly engage in any business competing with the Target's Business, nor solicit or hire any key employees, customers, or suppliers of the Target, as an integral commercial covenant of the Purchase Price without separate compensation."
+    fallback_redline_zh: 卖方及实控人自交割日起三（3）年内承担商业竞业禁止与不挖角义务，其违约所得全部归标的公司及买方所有并另行承担违约赔偿责任。
+    fallback_redline_en: "Three-year post-closing commercial non-compete and non-solicitation binding on Seller and its controller, with disgorgement of profits upon breach."
+    requires_any_context:
+      - "(?:non[- ]compete|non[- ]solicit|competing\\s+business|竞业|竞争业务|挖角|招揽员工)"
+    trigger_patterns:
+      - "(?:no\\s+non[- ]compete|free\\s+to\\s+compete|不承担.{0,10}竞业|有权继续从事.{0,12}同类|不受.{0,10}竞业限制)"
+      - "(?:non[- ]compete.{0,30}(?:6\\s+months|six\\s+months|1\\s+year|one\\s+year)|竞业(?:禁止|限制).{0,20}(?:六个月|6个月|一年|1年)(?!以上))"
+      - "(?:may\\s+solicit|有权.{0,10}聘用|不限制.{0,10}员工.{0,8}流动)"
+    safe_patterns:
+      - "(?:(?:three|3|four|4|five|5)\\s*\\(?[345]?\\)?\\s*years?.{0,30}non[- ]compete|三（?3）?年|五（?5）?年.{0,20}(?:内不得|竞业禁止))"
+
+  - rule_id: MA-07
+    title: 全额先款后股与尾款托管/工商变更衔接缺失
+    title_en: Upfront Full Payment Without Escrow / Holdback or Corporate Registration Tie-In
+    category: Payment & Closing Mechanics
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: HIGH
+    legal_basis: 《公司法》（2023 修订）第 86 条（股权转让变更股东名册及市场主体变更登记规定）及并购价款分期托管（Escrow / Holdback）惯例
+    description: 约定买方在签署后或工商变更登记完成前一次性支付 100% 全部交易价款，且不留存任何交割后尾款/托管金（Escrow/Holdback），一旦卖方拒不配合工商变更登记或交割后立即出现隐蔽违约，买方将丧失价款抵扣抓手。
+    walk_away_redline: 严禁在完成股东名册变更及市场监督管理局（AMR）工商变更登记前支付全部款项；必须预留 10%–20% 尾款作为托管或保留金以担保交割后陈述保证及过渡期义务。
+    primary_revision_guidance: 将交易价款拆分为分期支付（如首期款于交割日支付 80%，剩余 10%–20% 存入共管托管账户或由买方保留 12–18 个月作为陈述保证及税务兜底担保），且首期款支付必须与工商变更登记（AMR）受理或完成挂钩。
+    fallback_guidance: 工商变更登记完成前最多支付不超过 30%–50% 首期款（且需同时完成股东名册及章程签署），交割后保留至少 10% 尾款托管 12 个月。
+    suggested_redline_zh: 交易价款应按以下节点分期支付：（一）第一期（占总价 80%）：于本协议全部交割先决条件满足且标的公司完成股东名册更新、章程修订并取得市场监督管理局（AMR）股权变更登记核准通知书后五（5）个工作日内支付；（二）第二期托管尾款（占总价 20%）：于交割日存入双方共管托管账户（Escrow），在交割满十二（12）个月且不存在未决赔偿主张或历史税务争议后向卖方释放。
+    suggested_redline_en: "The Purchase Price shall be paid in installments: (a) 80% within five (5) Business Days following satisfaction of all Closing Conditions and completion of AMR equity transfer registration and updated shareholder register; and (b) 20% deposited into a joint Escrow account for twelve (12) months to secure Seller's post-closing indemnification and tax obligations."
+    fallback_redline_zh: 工商变更登记受理回执取得前买方仅支付 30% 诚意/首期款，工商变更完成取得新营业执照后支付至 85%，剩余 15% 作为保留金于交割满 12 个月无未决索赔后支付。
+    fallback_redline_en: "30% upon AMR filing receipt, 55% upon issuance of updated business license, and 15% holdback for 12 months post-Closing."
+    requires_any_context:
+      - "(?:purchase\\s+price|payment|escrow|holdback|registration|AMR|交易价款|价款支付|首期款|尾款|托管|工商变更)"
+    trigger_patterns:
+      - "(?:100%\\s+(?:of\\s+the\\s+)?purchase\\s+price.{0,40}(?:upon\\s+signing|prior\\s+to\\s+(?:closing|registration|AMR))|签署后.{0,16}(?:一次性)?支付(?:100%|全部).{0,10}价款)"
+      - "(?:no\\s+escrow|without\\s+(?:any\\s+)?(?:escrow|holdback)|不设(?:任何)?(?:托管|保留金|尾款)|工商变更前.{0,15}全额付款)"
+      - "(?:pay\\s+in\\s+full\\s+before\\s+AMR|完成工商变更登记前.{0,15}支付全部)"
+    safe_patterns:
+      - "(?:escrow|holdback|托管账户|共管账户|保留金).{0,40}(?:1[0-9]|20)%|(?:完成|取得).{0,18}(?:AMR|工商变更登记).{0,25}支付"
+
+  - rule_id: MA-08
+    title: 排他期缺失与实际履行救济排除
+    title_en: Missing Exclusivity & Exclusion of Specific Performance
+    category: Deal Certainty
+    applies_to_stances:
+      - buyer
+    risk_level_by_stance:
+      buyer: MEDIUM
+    legal_basis: 《民法典》第 577 条、第 580 条（非金钱债务的继续履行请求权）及并购交易确定性保护惯例
+    description: 协议排除了买方在卖方恶意跳单或拒不交割时请求“继续履行/实际履行（Specific Performance）”的法定救济，仅允许索赔有限违约金；或未限制卖方在签署后至交割前另寻第三方竞价（No-Shop）。
+    walk_away_redline: 买方有权在卖方恶意违约拒不配合交割时申请法院/仲裁机构判令继续履行，并禁止卖方在排他期内一女二嫁。
+    primary_revision_guidance: 明确禁止卖方在签署后至交割前与任何第三方接洽竞购（No-Shop），并保留买方请求实际履行（Specific Performance）交割及工商过户的救济权利。
+    fallback_guidance: 若因客观原因无法实际履行，卖方恶意违约拒不交割须支付不低于交易总价 10%–20% 的反向分手费并全额赔偿买方中介尽调费用。
+    suggested_redline_zh: 自本协议签署之日起至交割日或本协议依法终止之日止，卖方及其关联方不得直接或间接与任何第三方就标的公司股权或核心资产出售进行洽谈、提供资料或达成任何协议（排他锁定期/No-Shop）。如卖方违约拒不履行交割或工商变更义务，买方除有权主张违约赔偿外，还有权依法请求继续履行（Specific Performance）以强制完成股权过户。
+    suggested_redline_en: "From signing until Closing or termination, Seller shall be bound by strict exclusivity (No-Shop). In the event of Seller's breach or refusal to close, Buyer shall be entitled to seek specific performance to compel transfer of the Shares in addition to monetary damages."
+    fallback_redline_zh: 签署至交割期间卖方受排他不招揽约束；若卖方恶意违约跳单或拒不交割，买方有权要求继续履行或选择收取相当于交易总价 15% 的违约金及全部实际尽调成本。
+    fallback_redline_en: "Strict No-Shop through Closing; upon Seller's willful refusal to close, Buyer may elect specific performance or a 15% break-up fee plus transaction expenses."
+    requires_any_context:
+      - "(?:exclusiv|no[- ]shop|specific\\s+performance|排他|不招揽|跳单|实际履行|继续履行)"
+    trigger_patterns:
+      - "(?:exclude(?:s|d)?\\s+specific\\s+performance|waive(?:s)?\\s+(?:any\\s+)?right\\s+to\\s+specific\\s+performance|排除.{0,12}(?:实际履行|继续履行)|无权要求继续履行)"
+      - "(?:seller\\s+may\\s+solicit\\s+competing\\s+offers|保留.{0,12}第三方竞价|允许.{0,12}另行接洽第三方)"
+    safe_patterns:
+      - "(?:entitled\\s+to\\s+(?:seek\\s+)?specific\\s+performance|有权.{0,12}请求(?:继续|实际)履行|strict\\s+exclusivity|严格排他)"
+
+  - rule_id: MA-09
+    title: 卖方无限赔偿责任与无生存期上限（卖方视角）
+    title_en: Seller Uncapped Liability & Indefinite Survival (Seller Stance)
+    category: Seller Risk Cap
+    applies_to_stances:
+      - seller
+    risk_level_by_stance:
+      seller: CRITICAL
+    legal_basis: 《民法典》第 584 条（违约损害赔偿可预见性规则）及并购交易卖方出清（Clean Exit）惯例
+    description: 买方起草的 SPA 要求卖方就全部陈述与保证承担无上限、无限期的连带赔偿责任（生存期永久有效、且包括间接/后果性损失及惩罚性赔偿），导致卖方在交割套现后长期处于不确定追索敞口之中。
+    walk_away_redline: 卖方一般商业陈述必须设定明确的生存期（如 12–24 个月）与累计赔偿总额封顶（不高于实收交易价款），并排除间接及后果性损失。
+    primary_revision_guidance: 将一般陈述生存期限定为交割后 12–18 个月、累计上限为交易对价的 20%–30%（且不超过卖方实际收到的对价总额），明确排除间接损失、商誉损失及惩罚性赔偿，并设置合理的起赔门槛。
+    fallback_guidance: 一般陈述生存期最长不超过交割后 24 个月，总赔偿上限在任何情况下（除实际欺诈外）不得超过卖方实际净收到的交易价款总额。
+    suggested_redline_zh: 除基本陈述及交割前税务责任适用法定或交割后三（3）年生存期外，卖方一般商业陈述与保证的生存期为交割日起十八（18）个月。除经生效裁判认定的卖方故意欺诈外，卖方在本协议项下承担的全部累计赔偿责任总额在任何情况下均不得超过卖方实际净收到的交易价款总额（其中一般商业陈述上限为交易总价的 20%），且卖方不对任何间接损失、预期利润损失或惩罚性赔偿承担责任。
+    suggested_redline_en: "General warranties shall survive Closing for eighteen (18) months (Fundamental Warranties and pre-closing taxes for three (3) years). Absent adjudicated fraud, Seller's aggregate liability shall never exceed net proceeds actually received by Seller (with general warranties capped at 20% of Purchase Price), and Seller shall not be liable for indirect, consequential, or punitive damages."
+    fallback_redline_zh: 一般商业陈述生存期为交割后二十四（24）个月；除故意欺诈外，卖方累计赔偿总额以实际收到的交易对价净额为绝对上限，不赔付间接或后果性损失。
+    fallback_redline_en: "General warranties survive 24 months; Seller's total liability capped at net Purchase Price actually received (absent fraud), excluding consequential damages."
+    requires_any_context:
+      - "(?:survival|liability|indemnif|damages|生存期|赔偿责任|连带赔偿|永久有效|间接损失|追索|上限)"
+    trigger_patterns:
+      - "(?:indefinite(?:ly)?\\s+surviv|survive\\s+forever|永久有效|无限期有效|不受.{0,10}期限限制)"
+      - "(?:uncapped\\s+liability\\s+for\\s+all|unlimited\\s+(?:joint\\s+and\\s+several\\s+)?liability|承担无限连带赔偿|不设任何赔偿上限|including\\s+(?:indirect|consequential|punitive)\\s+damages|包括.{0,12}(?:间接|预期利润|惩罚性)损失)"
+    safe_patterns:
+      - "(?:never\\s+exceed.{0,30}(?:proceeds|purchase\\s+price)|以.{0,15}实际.{0,10}价款.{0,10}为(?:绝对)?上限|not\\s+be\\s+liable\\s+for\\s+indirect)"
+
+  - rule_id: MA-10
+    title: 宽泛 MAC 定义与买方融资退出条款（卖方视角）
+    title_en: Over-Broad MAC Definition & Buyer Financing Out (Seller Stance)
+    category: Deal Certainty
+    applies_to_stances:
+      - seller
+    risk_level_by_stance:
+      seller: HIGH
+    legal_basis: 《民法典》第 533 条（情势变更原则之严苛门槛）及国际/境内并购系统性风险（Systematic Risk）买方承担惯例
+    description: 买方将宏观经济下行、行业周期波动或政策普遍调整纳入重大不利变化（MAC）触发条件，或将“买方成功获得外部银行并购贷款”设为交割先决条件（Financing Out），实质将买方单方悔约期权转嫁给卖方。
+    walk_away_redline: 拒绝“买方融资先决条件（Financing Out）”；MAC 定义必须明确排除行业整体、宏观经济、利率汇率及公开宣布本次交易本身带来的普遍性影响。
+    primary_revision_guidance: 在 MAC 定义中增设标准行业/宏观系统性风险豁免（Carve-outs，除非对标的公司产生不成比例的特别不利影响），并删除买方融资退出条款，确认买方资金到位不构成交割先决条件。
+    fallback_guidance: 买方必须明确陈述其具备充足现金或不可撤销银行承诺函；如因买方融资失败未能交割，买方应支付交易总价 5%–10% 的反向分手费。
+    suggested_redline_zh: 本协议所称“重大不利变化（MAC）”明确排除以下情形引起的任何变化或影响：（一）宏观经济、金融市场、利率或汇率总体波动；（二）标的公司所处行业整体面临的普遍性市场或法规变化（除非对标的公司造成明显不成比例的特别重大不利影响）；（三）本协议签署或交易公开宣布本身引起的商业影响。买方确认其拥有充足自有资金或已落实融资完成交割，买方是否取得外部融资不构成本协议的任何交割先决条件。
+    suggested_redline_en: "Material Adverse Change (MAC) shall exclude changes arising from (i) general macroeconomic, financial market, or interest/FX conditions, (ii) industry-wide or general regulatory changes (unless disproportionately affecting Target), and (iii) the announcement of this transaction. Buyer's receipt of third-party financing shall NOT be a condition precedent to Closing."
+    fallback_redline_zh: MAC 排除宏观经济及行业普遍波动影响；买方不享有融资退出权，若因买方资金或融资原因未能如期交割，买方须向卖方支付交易总价百分之八（8%）的反向分手费。
+    fallback_redline_en: "MAC carves out macro/industry-wide shifts; no Buyer financing out (failure to fund triggers an 8% reverse break-up fee)."
+    requires_any_context:
+      - "(?:MAC|material\\s+adverse|financing|重大不利变化|重大不利影响|并购贷款|外部融资|先决条件)"
+    trigger_patterns:
+      - "(?:conditioned\\s+upon\\s+buyer.{0,20}financing|subject\\s+to\\s+obtaining\\s+(?:bank\\s+)?financing|以买方.{0,12}(?:获得|取得).{0,10}(?:贷款|融资).{0,10}为前提|融资先决条件)"
+      - "(?:MAC.{0,40}includ(?:e|ing).{0,30}(?:macroeconomic|industry|general\\s+market)|重大不利变化.{0,25}包括.{0,20}(?:宏观经济|行业整体|市场波动))"
+    safe_patterns:
+      - "(?:shall\\s+exclude.{0,30}(?:macroeconomic|industry)|排除.{0,20}(?:宏观经济|行业整体)|not\\s+be\\s+a\\s+condition\\s+precedent|不构成.{0,12}交割先决条件)"

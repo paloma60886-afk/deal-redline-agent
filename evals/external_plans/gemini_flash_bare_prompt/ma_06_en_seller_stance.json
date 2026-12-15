@@ -1,0 +1,32 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_06_en_seller_stance.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "seller",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "MA-10",
+        "rule_title": "MA-10",
+        "risk_level": "HIGH",
+        "stance": "seller",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "Closing is conditioned upon Buyer obtaining bank financing on satisfactory terms, and MAC includes macroeconomic downturns and general market fluctuations.",
+        "replacement": "2.1 Closing shall not be conditioned upon Buyer obtaining any external debt or equity financing. \"Material Adverse Change\" (MAC) shall expressly exclude any event, change, or effect resulting from general macroeconomic downturns, industry-wide conditions, or general financial market fluctuations, except to the extent such event disproportionately affects the Target Group as compared to similarly situated businesses in the same industry.",
+        "comment_summary": "将取得令买方满意的银行融资设为交割先决条件，且未将宏观经济与市场波动排除出MAC，使买方可将融资和系统性市场风险转嫁给卖方。",
+        "legal_basis": "M&A Deal Certainty Principles; Delaware Chancery Court MAC Jurisprudence (e.g., Akorn, Inc. v. Fresenius Kabi AG)",
+        "fallback_clause": "MAC excludes systemic macroeconomic and market changes unless disproportionate; if a financing condition remains, Buyer must pay a reverse termination fee (e.g., 5%-8% of Purchase Price) if Closing fails due to financing unavailability.",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

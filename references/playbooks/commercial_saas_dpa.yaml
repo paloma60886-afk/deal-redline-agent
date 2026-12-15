@@ -1,0 +1,266 @@
+playbook_id: commercial_saas_dpa
+name: 商事 SaaS 服务与数据合规协议（DPA）审查手册
+name_en: B2B SaaS & Data Processing Agreement (DPA) Playbook
+version: "1.0.0"
+jurisdiction: PRC (PIPL / DSL / Civil Code)
+languages:
+  - zh
+  - en
+supported_stances:
+  - customer
+  - vendor
+
+rules:
+  - rule_id: COM-01
+    title: 赔偿责任上限过低或缺少核心例外（Liability Cap & Carve-outs）
+    title_en: Liability Cap & Super-Cap / Carve-outs
+    category: Risk Allocation
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: CRITICAL
+    legal_basis: 《民法典》第 506 条、第 584 条；企业 B2B SaaS 采购风险分配标准惯例
+    description: 供应商将违约赔偿责任上限压低至仅 1–3 个月服务费，或要求完全免除间接损失且未对数据泄露、第三方知识产权侵权、保密违约及故意/重大过失设立例外（Carve-outs），导致客户发生重大数据安全事故时无法获得实质救济。
+    walk_away_redline: 拒绝低于 12 个月服务费的责任上限，且拒绝将数据泄露、知识产权侵权、保密违约和故意/重大过失纳入普通责任上限之内。
+    primary_revision_guidance: 将一般违约赔偿上限提高至不少于违约事件发生前十二（12）个月的已付及应付服务费总额，并明确将（1）知识产权侵权赔偿、（2）保密与数据安全违约（含个人信息泄露）、（3）故意或重大过失及人身财产损害赔偿列为责任上限例外（或不低于服务费 3 倍的超级上限）。
+    fallback_guidance: 若供应商拒绝无限例外，可接受将“数据泄露与保密违约”适用“年度服务费 3 倍或人民币 300 万元（以较高者为准）”的超级上限（Super-Cap），而知识产权侵权及故意/重大过失仍维持无上限。
+    suggested_redline_zh: 除本协议另有约定外，一方在本协议项下的累计赔偿责任上限为违约事件发生前十二（12）个月内客户已支付及应付的服务费用总额。但上述责任限制不适用于：（一）知识产权侵权赔偿责任；（二）违反保密义务或数据保护与网络安全义务（含个人信息泄露）导致的损害；或（三）因故意、欺诈或重大过失造成的损失，或依法不得限制的人身伤害及财产损失。
+    suggested_redline_en: "Each party's aggregate liability shall not exceed the total fees paid or payable by Customer during the twelve (12) months preceding the claim; provided that such cap shall not apply to (i) IP infringement indemnification, (ii) breaches of confidentiality or data protection/security obligations, or (iii) willful misconduct, fraud, or gross negligence."
+    fallback_redline_zh: 一般违约责任上限为前 12 个月服务费总额；针对数据安全与保密违约设定“前 12 个月服务费的 3 倍或人民币 300 万元（以较高者为准）”的超级上限；知识产权侵权、欺诈及故意重大过失不设上限。
+    fallback_redline_en: "General cap at 12 months' fees; super-cap of 3x annual fees or RMB 3,000,000 (whichever is higher) for data/confidentiality breaches; uncapped for IP indemnity, fraud, and gross negligence."
+    requires_any_context:
+      - "(?:liability|indemnit|limitation|责任限制|赔偿责任|赔偿上限|违约责任)"
+    trigger_patterns:
+      - "(?:one \\(1\\) month|three \\(3\\) months|1\\s*month|3\\s*months|一\\s*个?月|三\\s*个?月|首月).{0,35}(?:fee|fees|服务费|费用)"
+      - "(?:已付(?:服务)?费用.{0,10}(?:5|10|20)%|(?:5|10|20)%.{0,15}已付(?:服务)?费用)"
+      - "(?:under no circumstances.{0,40}exceed|aggregate liability shall.{0,40}(?:not exceed|never exceed)|总赔偿责任.{0,30}不超过|累计赔偿责任.{0,30}不超过).{0,80}(?:without exception|including data|包含数据|没有任何例外|没有例外|概不负责)"
+      - "(?:shall not be liable for any.{0,30}(?:data loss|security breach|IP infringement)|对.{0,20}(?:数据丢失|数据泄露|知识产权侵权).{0,20}(?:不承担|免除))"
+    safe_patterns:
+      - "(?:12|twelve|十二)\\s*(?:个?月|months).{0,90}(?:shall not apply to|carve[- ]out|不适用于|例外)"
+
+  - rule_id: COM-02
+    title: 客户数据权属与 AI 大模型训练授权陷阱
+    title_en: Customer Data Ownership & AI Model Training Trap
+    category: Data & AI Governance
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: CRITICAL
+    legal_basis: 《生成式人工智能服务管理暂行办法》第 7 条；《数据安全法》第 32 条；《个人信息保护法》
+    description: 供应商在服务条款中夹带“有权使用客户输入、业务数据或所谓脱敏数据用于优化算法、训练机器学习或大语言模型”，极易造成客户核心商业秘密、源代码或客户个人信息通过模型记忆发生反向泄露。
+    walk_away_redline: 严禁供应商使用客户的任何输入内容、输出内容、业务数据或所谓“衍生脱敏数据”用于训练、微调或优化其通用人工智能/大语言模型。
+    primary_revision_guidance: 明确客户数据（含输入 Prompt、上传文档、输出及衍生数据）全部知识产权与权益归客户所有；增加“严禁将客户任何数据（无论是否匿名化/去标识化）用于训练、微调或改进面向第三方服务的 AI 模型”的禁止条款。
+    fallback_guidance: 仅允许在客户书面单独授权的前提下收集纯系统性能遥测日志（不含任何业务内容、Prompt 或客户标识），且不得用于模型参数训练。
+    suggested_redline_zh: 客户对其向平台提交、上传或生成的全部业务数据、输入内容（Prompts）、文档及输出结果（合称“客户数据”）享有唯一且排他的全部权利与权益。未经客户事先书面明确授权，供应商仅得在向客户提供本协议约定服务的必要范围内处理客户数据，严禁将任何客户数据（无论是否经过脱敏、匿名化或去标识化处理）用于训练、微调、评估或改进任何面向第三方或通用的机器学习模型或人工智能/大语言模型。
+    suggested_redline_en: "Customer retains sole and exclusive ownership of all Customer Data (including inputs, prompts, documents, and outputs). Vendor shall process Customer Data solely to provide the contracted services and is strictly prohibited from using any Customer Data—whether raw, de-identified, or anonymized—to train, fine-tune, or improve any AI or machine learning models."
+    fallback_redline_zh: 未经客户书面同意，供应商不得将客户业务数据用于 AI 模型训练或算法优化；仅可收集不包含任何业务文本或个人信息的纯接口调用延迟与报错计数遥测数据用于运维监控。
+    fallback_redline_en: "No Customer Data may be used for AI model training without explicit opt-in written consent; only non-content operational telemetry may be collected for service uptime."
+    requires_any_context:
+      - "(?:data|AI|model|training|intellectual property|数据|模型|训练|算法|脱敏|人工智能)"
+    trigger_patterns:
+      - "(?:train(?:ing)?|fine[- ]tun(?:e|ing)|improve.{0,20}model|训练|微调|优化.{0,15}(?:算法|模型)|机器学习)"
+      - "(?:perpetual|irrevocable|worldwide|royalty[- ]free).{0,50}(?:license|use|right).{0,40}(?:Customer Data|inputs|outputs|客户数据|输入|衍生数据)"
+      - "(?:anonymized|de-identified|aggregated|匿名化|脱敏|汇总数据).{0,40}(?:retain|own|use for any purpose|归供应商所有|用于自身商业目的)"
+    safe_patterns:
+      - "(?:strictly prohibited from using.{0,40}train|shall not use.{0,40}train|严禁.{0,25}用于.{0,15}训练|不得.{0,25}用于.{0,15}训练)"
+
+  - rule_id: COM-03
+    title: PIPL 受托处理、转委托与跨境传输合规缺失
+    title_en: PIPL Sub-processing, Cross-Border Transfer & Deletion Compliance
+    category: Data Protection (PIPL)
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: CRITICAL
+    legal_basis: 《个人信息保护法》（PIPL）第 21 条（委托处理与转委托须获同意）、第 38–40 条（跨境传输安全评估/标准合同/认证）、第 59 条（受托人返还或删除义务）
+    description: 供应商作为个人信息受托处理方，约定可自行委派第三方分包商（Sub-processors）而无须取得客户同意、允许将境内收集数据擅自传输至境外服务器，或服务终止后未约定明确期限内的彻底删除及书面证明义务。
+    walk_away_redline: 不得未经客户事先书面同意转委托第三方处理个人信息，不得未经法定程序跨境传输境内数据，合同终止后必须彻底删除并出具书面证明。
+    primary_revision_guidance: 明确转委托须经客户事先书面同意且供应商对分包商承担连带责任；约定数据默认存储于中国境内服务器，跨境传输须满足 PIPL 法定路径（标准合同/安全评估/认证）并获客户书面批准；合同终止后 30 日内不可逆删除全部数据及备份并出具书面销毁证明。
+    fallback_guidance: 对于已列明在附件清单中的核心云基础设施分包商给予概括同意，但新增或更换分包商须提前 30 日书面通知并赋予客户 15 日异议与无责解约权。
+    suggested_redline_zh: 供应商作为受托人处理个人信息的，未经客户事先书面同意，不得将委托处理事项转委托任何第三方（Sub-processor）；经同意转委托的，供应商应对分包商的处理行为向客户承担连带责任。未经客户事先书面批准并依法完成《个人信息保护法》规定的跨境传输合规程序（如签署标准合同或通过安全评估），全部数据应严格存储并处理于中国大陆境内。本协议终止或到期后三十（30）日内，供应商应向客户完整返还并不可逆删除其系统及备份中的全部客户数据与个人信息，并出具经授权代表签署的书面删除证明。
+    suggested_redline_en: "Vendor shall not engage any sub-processor without Customer's prior written consent and remains fully liable for sub-processors' acts. All data shall be stored and processed within Mainland China unless expressly approved in writing with valid PIPL cross-border mechanisms. Within 30 days after termination, Vendor shall return and irreversibly delete all Customer Data and provide written certification of deletion."
+    fallback_redline_zh: 供应商更换或新增分包商须至少提前三十（30）日书面通知客户，客户有权在十五（15）日内基于合理数据安全理由提出异议并无责终止受影响服务；数据严格留存境内；终止后 30 日内完成删除并书面确认。
+    fallback_redline_en: "30 days' prior written notice for new sub-processors with right to object and terminate; onshore PRC hosting; deletion certification within 30 days post-termination."
+    requires_any_context:
+      - "(?:sub[- ]process|cross[- ]border|PIPL|personal information|deletion|分包|转委托|跨境|个人信息|受托|删除)"
+    trigger_patterns:
+      - "(?:sub[- ]?process(?:or|ing)|third[- ]party vendor|分包商|转委托|第三方).{0,50}(?:without notice|at its sole discretion|无需通知|无需.{0,10}同意|自行决定)"
+      - "(?:transfer|store|host|传输|存储|备份).{0,45}(?:overseas|outside PRC|anywhere in the world|境外|全球任何|海外服务器)"
+      - "(?:retain.{0,30}indefinitely|no obligation to delete|永久保留|无义务删除|不负责销毁)"
+    safe_patterns:
+      - "(?:prior written consent|事先书面同意).{0,60}(?:Mainland China|PRC|中国大陆境内|境内)"
+      - "(?:written certification of deletion|书面删除证明|书面销毁证明)"
+
+  - rule_id: COM-04
+    title: 数据安全事件通知时限模糊（缺少 24–72 小时硬指标）
+    title_en: Data Security Incident Notification SLA Ambiguity
+    category: Security & Incident Response
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: HIGH
+    legal_basis: 《网络安全法》第 42 条；《个人信息保护法》第 57 条；《网络数据安全管理条例》应急通报时限要求
+    description: 条款仅约定在发生数据泄露或安全事件后“在合理时间内”或“尽快”通知客户，未明确具体小时上限（如 24 小时或 48 小时），将导致客户错过法定 72 小时监管上报窗口。
+    walk_away_redline: 拒绝使用“合理时间”“商业合理努力下尽快”等模糊措辞替代明确小时数通知义务。
+    primary_revision_guidance: 修改为“在发现或应当发现任何影响或可能影响客户数据的安全事件后二十四（24）小时内（无论如何不超过四十八（48）小时）以书面形式通知客户，并持续提供根因分析与补救配合”。
+    fallback_guidance: 初步通知放宽至发现后 48 小时内（绝不超过 72 小时），并承诺第一时间同步受影响数据范围以便客户履行监管上报义务。
+    suggested_redline_zh: 一旦发现或合理怀疑发生任何涉及或可能影响客户数据的安全事件、未经授权访问或个人信息泄露，供应商应在发现后二十四（24）小时内以书面形式立即通知客户，提供事件性质、受影响数据范围及已采取的紧急处置措施，并全力配合客户履行法定监管通报与应急处置义务。
+    suggested_redline_en: "Vendor shall notify Customer in writing within twenty-four (24) hours after becoming aware of any actual or reasonably suspected security incident affecting Customer Data, and shall promptly cooperate with Customer's remediation and regulatory reporting obligations."
+    fallback_redline_zh: 供应商应在确认或有合理理由怀疑发生数据安全事件后四十八（48）小时内书面通知客户，并持续同步调查进展与止损方案。
+    fallback_redline_en: "Vendor shall notify Customer in writing without undue delay and in no event later than forty-eight (48) hours after discovering a security incident."
+    requires_any_context:
+      - "(?:security incident|data breach|breach notification|安全事件|数据泄露|通知|应急)"
+    trigger_patterns:
+      - "(?:within a reasonable time|as soon as practicable|commercially reasonable efforts|合理时间内|尽快|在可行时|视情况).{0,35}(?:notify|inform|通知|告知)"
+      - "(?:notify|inform|通知|告知).{0,35}(?:within a reasonable time|as soon as practicable|commercially reasonable efforts|合理时间内|尽快)"
+      - "(?:seven \\(7\\) business days|ten \\(10\\) days|15 days|七个工作日|十日|十五日).{0,25}(?:notify|通知)"
+    safe_patterns:
+      - "(?:24|48|72|twenty-four|forty-eight|二十四|四十八|七十二)\\s*(?:hours|小时)"
+
+  - rule_id: COM-05
+    title: 付费定制开发成果知识产权归属与第三方侵权担保缺失
+    title_en: Custom Deliverable IP Ownership & Third-Party IP Indemnity
+    category: Intellectual Property
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: HIGH
+    legal_basis: 《民法典》第 859 条（委托开发技术成果约定归属）；商事交易常规对价原则
+    description: 客户全额付费定制开发的业务模块或接口成果竟全部归供应商所有（客户仅获非排他许可），或供应商明确拒绝承担软件/AI 服务侵犯第三方知识产权时的抗辩与赔偿担保义务。
+    walk_away_redline: 拒绝客户全额出资定制的专属成果归供应商独占，拒绝供应商免除平台本身侵权的第三方 IP 抗辩与赔偿责任。
+    primary_revision_guidance: 区分背景知识产权（归各自所有）与付费定制开发的前景知识产权（归客户独占所有）；同时要求供应商就其平台/SaaS 服务提供完整的第三方知识产权侵权抗辩、费用承担及和解赔偿担保（IP Indemnity）。
+    fallback_guidance: 若供应商基于通用底层架构开发拒绝转让所有权，须约定客户对定制成果享有永久、全球、排他（或同业竞品隔离期不少于 3 年）且可转授权的免费使用权，且供应商必须保留完整 IP 侵权赔偿担保。
+    suggested_redline_zh: 双方各自原有的背景知识产权仍归各自所有；但供应商受客户委托并收取开发费用所定制开发的专属功能、接口及交付成果（不含供应商通用底层平台软件）的全部知识产权归客户排他所有。此外，供应商保证其提供的 SaaS 服务及交付成果不侵犯任何第三方知识产权；若因此引发第三方索赔，供应商应负责抗辩并全额赔偿客户因此遭受的损失、合理律师费及和解款项。
+    suggested_redline_en: "Background IP remains with its respective owner; all paid custom deliverables created specifically for Customer shall be solely owned by Customer. Vendor shall defend and indemnify Customer against any third-party claim alleging that the SaaS Service or deliverables infringe any third-party intellectual property rights."
+    fallback_redline_zh: 定制交付物客户享有永久、全球、不可撤销且禁止供应商向客户直接竞争对手提供相同定制模块的使用权；供应商仍须就服务本身承担全额第三方知识产权侵权抗辩与赔偿责任。
+    fallback_redline_en: "Customer receives a perpetual, irrevocable, exclusive-in-industry license to custom deliverables; Vendor provides full third-party IP defense and indemnity."
+    requires_any_context:
+      - "(?:intellectual property|deliverable|infringement|indemnif|知识产权|定制|交付成果|侵权)"
+    trigger_patterns:
+      - "(?:all custom deliverables|custom developments|定制开发成果|定制功能|全部交付物).{0,50}(?:exclusively owned by Vendor|sole property of Vendor|归供应商独占所有|知识产权归供应商)"
+      - "(?:does not warrant non-infringement|no indemnification for IP|as-is without IP|不承担.{0,15}侵权.{0,15}赔偿|不提供.{0,15}知识产权担保)"
+    safe_patterns:
+      - "(?:owned by Customer|归客户(?:排他)?所有).{0,60}(?:defend and indemnify|抗辩并.{0,15}赔偿)"
+
+  - rule_id: COM-06
+    title: 隐蔽自动续约与单方涨价/改约权
+    title_en: Silent Auto-Renewal & Unilateral Price/Terms Modification
+    category: Commercial Terms
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: MEDIUM
+    legal_basis: 《民法典》第 496–498 条（格式条款提示说明义务）、合同变更双方合意原则
+    description: 合同约定自动续期且要求客户提前 60–90 天发出书面不续约通知否则强行锁定下一年全款，同时允许供应商单方随时修订在线服务协议（Clickwrap）或任意上调续约价格，缺乏客户知情与退出保护。
+    walk_away_redline: 拒绝无提醒、超长通知窗口的捆绑式自动续约，拒绝供应商单方修改实质性法律与商业条款。
+    primary_revision_guidance: 改为到期后经双方书面确认续约（或至少要求供应商提前 45 日书面提醒且客户仅需提前 15 日通知即可不续约）；删除供应商单方修改服务条款或单方涨价权限，明确实质变更须双方签署书面补充协议，续约涨价幅度不超过 5%。
+    fallback_guidance: 保留自动续约但强制供应商提前 45 日发出续约书面通知，客户在到期前 15 日内随时书面通知不续约；续约价格涨幅封顶为上年度的 5%。
+    suggested_redline_zh: 本协议服务期届满后，经双方提前三十（30）日书面确认后方可续期，不适用强制自动续约。任何对本协议或在线附件条款的实质性变更均须经双方授权代表书面签署补充协议方可生效，供应商不得单方面变更价格或削减核心服务与数据保护承诺。
+    suggested_redline_en: "This Agreement may be renewed only upon mutual written confirmation prior to expiration (no silent auto-renewal). Any material modification to terms or pricing shall require a mutually signed written amendment; Vendor may not unilaterally alter binding terms."
+    fallback_redline_zh: 如采用自动续约，供应商须于到期前不少于四十五（45）日发送书面续约提示，客户在到期前十五（15）日内可随时书面通知终止且无任何违约金；续约单价涨幅不超过 5%。
+    fallback_redline_en: "Auto-renewal requires 45-day advance written reminder from Vendor and allows Customer opt-out up to 15 days before expiry, with renewal price increases capped at 5%."
+    requires_any_context:
+      - "(?:renew|auto-renew|price|modify|online terms|续约|续期|自动续|单方修改|调价|涨价)"
+    trigger_patterns:
+      - "(?:automatically renew|自动续期|自动续约).{0,60}(?:60 days|90 days|60日|90日|60天|90天)"
+      - "(?:unilaterally modify|modify these terms at any time|sole discretion.{0,20}price|随时单方修改|单方面变更|自行调整价格)"
+    safe_patterns:
+      - "(?:mutual written|双方.{0,10}书面确认|no silent auto-renewal|不得单方面变更)"
+
+  - rule_id: COM-07
+    title: SLA 可用性赔付作为唯一排他救济陷阱
+    title_en: SLA Service Credits as Sole & Exclusive Remedy Trap
+    category: Service Levels
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: MEDIUM
+    legal_basis: 违约救济对等原则（防止长期宕机时仅获少量服务费抵扣却无法解约止损）
+    description: 约定当系统可用性未达标时，微薄的 SLA 服务费抵扣（Service Credits）即构成客户的“唯一且排他救济（Sole and Exclusive Remedy）”，导致系统长期瘫痪时客户既无法解约退款也无法索赔。
+    walk_away_redline: 拒绝在发生严重或连续多次 SLA 不达标时剥夺客户的合同解除权及未消耗预付款退还权。
+    primary_revision_guidance: 在保留 SLA 抵扣的同时，增加“慢性违约解除权”：若连续两个月可用性低于 99% 或单月低于 95%，客户有权立即书面解除协议并要求退还全部未消耗预付款及主张直接违约损害赔偿。
+    fallback_guidance: 连续三个月可用性低于 99.5% 或累计三次重大故障触发无责解约与按日退还预付服务费。
+    suggested_redline_zh: 尽管存在上述 SLA 服务费抵扣安排，如平台可用性在连续两（2）个自然月内低于 99.0% 或在任一自然月内低于 95.0%，客户有权立即书面通知解除本协议，供应商应在十五（15）个工作日内全额退还客户尚未消耗的预付服务费，且该解约不影响客户就重大违约追索直接损失的权利。
+    suggested_redline_en: "Service credits shall not be Customer's sole remedy in the event of chronic outages. If monthly availability falls below 99.0% for two (2) consecutive months or below 95.0% in any single month, Customer may terminate immediately for cause and receive a full pro-rata refund of prepaid unused fees."
+    fallback_redline_zh: 若连续三（3）个月可用性不达标或发生三次严重故障，客户有权解除合同并获退全部未履行期间的预付款，不受“唯一救济”条款限制。
+    fallback_redline_en: "Customer may terminate and receive a pro-rata refund upon 3 consecutive months of SLA failure."
+    requires_any_context:
+      - "(?:SLA|availability|service credit|remedy|可用性|服务水平|抵扣|唯一救济)"
+    trigger_patterns:
+      - "(?:sole and exclusive remedy|sole remedy|唯一且排他|唯一救济).{0,60}(?:no termination|cannot terminate|不得解除|无权解约)"
+      - "(?:service credit.{0,40}(?:sole|exclusive)|SLA.{0,30}(?:唯一|排他).{0,20}救济)"
+    safe_patterns:
+      - "(?:chronic|consecutive months|连续.{0,10}月).{0,40}(?:terminate|解除|refund|退还)"
+
+  - rule_id: COM-08
+    title: 任意单方解约权不对等及缺少数据迁移过渡期
+    title_en: Asymmetric Termination for Convenience & Missing Transition Assistance
+    category: Exit & Business Continuity
+    applies_to_stances:
+      - customer
+    risk_level_by_stance:
+      customer: MEDIUM
+    legal_basis: 业务连续性保障惯例（SaaS 退出锁定风险防控）
+    description: 允许供应商随时提前 15–30 日无故终止合同而客户不得任意解约，且未设定终止后合理期限的数据导出与业务过渡支持义务，一旦供应商断供将导致客户业务中断。
+    walk_away_redline: 禁止供应商在合同期内无故任意单方断供解约，终止后必须提供不少于 60 天的数据导出及过渡配合期。
+    primary_revision_guidance: 删除供应商无故单方解约权（仅保留对方实质违约经催告未改后的解约权）；并明确无论因何原因终止，供应商均须提供不少于 60–90 天的过渡期协助（Transition Assistance），确保客户完整、标准格式导出全部业务数据。
+    fallback_guidance: 若为按月订阅可保留双方对等的提前 60 日通知解约权，但供应商必须履行不少于 60 日（可按原标准单价计费）的数据导出与过渡配合义务。
+    suggested_redline_zh: 在已付服务期限内，供应商不得无故单方面任意解除本协议。无论本协议因何种原因到期或提前终止，应客户书面要求，供应商均应提供不少于六十（60）日的合理过渡期支持，继续维持基本读取与导出接口畅通，并协助客户以行业通用结构化格式完整导出全部客户数据。
+    suggested_redline_en: "Vendor may not terminate this Agreement for convenience during any paid subscription term. Upon expiration or termination for any reason, Vendor shall provide at least sixty (60) days of Transition Assistance to enable full export of Customer Data in standard structured formats."
+    fallback_redline_zh: 如赋予任一方无因解约权，须双方完全对等（提前不少于 60 日书面通知），且终止生效后供应商仍须提供不少于 60 日的付费过渡与数据导出支持。
+    fallback_redline_en: "Termination for convenience must be mutual upon at least 60 days' notice, accompanied by 60 days of data export transition support."
+    requires_any_context:
+      - "(?:terminat|transition|export|解约|终止|过渡期|数据导出)"
+    trigger_patterns:
+      - "(?:Vendor may terminate.{0,30}convenience|供应商有权.{0,15}随时.{0,15}(?:终止|解除)).{0,50}(?:15 days|30 days|15日|30日|无需理由|无故)"
+      - "(?:immediately suspend|no transition|upon termination.{0,30}immediately cut off|终止当日立即停止|不承担数据导出|不提供过渡)"
+    safe_patterns:
+      - "(?:Transition Assistance|过渡期支持|导出.{0,20}格式).{0,30}(?:60|90|六十|九十)"
+
+  - rule_id: COM-09
+    title: 供应商无限连带赔偿与间接损失兜底风险（供应商视角）
+    title_en: Uncapped Vendor Liability & Consequential Damages Exposure (Vendor Stance)
+    category: Risk Allocation
+    applies_to_stances:
+      - vendor
+    risk_level_by_stance:
+      vendor: CRITICAL
+    legal_basis: 《民法典》第 584 条（可预见性规则）；SaaS 商业化定价与责任匹配原则
+    description: 客户采购模板要求供应商承担无上限赔偿责任（Unlimited Liability）且包含预期利润、商誉损失及全部第三方索赔，远超合同服务费对价，威胁供应商经营安全。
+    walk_away_redline: 拒绝一般违约与间接/衍生损失无上限赔偿。
+    primary_revision_guidance: 将一般赔偿上限锁定为前 12 个月已收服务费总额，明确排除任何间接损失、利润损失与业务中断损失，并为知识产权侵权及保密违约设定合理的超级上限。
+    fallback_guidance: 一般违约上限为前 12 个月服务费；数据泄露与知识产权侵权赔付设置 2–3 倍年度服务费的明确超级上限，坚决排除间接损失。
+    suggested_redline_zh: 在法律允许的最大范围内，供应商在本协议项下的累计赔偿责任总额不超过导致索赔事件发生前十二（12）个月内供应商实际收取的服务费用总额，且供应商在任何情况下均不对间接损失、利润损失、商誉损失或业务中断损失承担责任（恶意欺诈及依法不得限制的人身伤害除外）。
+    suggested_redline_en: "Vendor's aggregate liability shall be capped at total fees actually received in the preceding twelve (12) months, and Vendor shall in no event be liable for indirect, incidental, lost-profit, or consequential damages, save for fraud or liabilities non-excludable by law."
+    fallback_redline_zh: 一般违约以 12 个月实收服务费为限；IP 侵权与数据安全违约设 2 倍年度服务费超级上限，均不含间接及利润损失。
+    fallback_redline_en: "General cap at 12 months' paid fees; 2x super-cap for IP/data claims; full exclusion of consequential and lost-profit damages."
+    requires_any_context:
+      - "(?:liability|indemnit|limitation|责任|赔偿)"
+    trigger_patterns:
+      - "(?:unlimited liability|without any cap|including indirect|loss of profit|无限(?:连带)?赔偿|不设任何上限|包含.{0,15}间接损失|利润损失)"
+    safe_patterns:
+      - "(?:capped at.{0,30}12 months|exceed.{0,30}12 months|不超过.{0,20}十二.{0,10}个月)"
+
+  - rule_id: COM-10
+    title: 客户企图占有供应商核心平台底层知识产权（供应商视角）
+    title_en: Customer Overreach into Vendor Core Platform & Background IP (Vendor Stance)
+    category: Intellectual Property
+    applies_to_stances:
+      - vendor
+    risk_level_by_stance:
+      vendor: HIGH
+    legal_basis: 软件产品商业化复用底线（背景知识产权与衍生通用架构归属隔离）
+    description: 客户要求将定制项目期间产生的所有代码、通用算法优化及基础平台工具的知识产权全部归客户排他所有，并禁止供应商向其他客户复用通用组件。
+    walk_away_redline: 拒绝让渡供应商基础 SaaS 平台、通用框架与行业经验代码的知识产权。
+    primary_revision_guidance: 严格划清界面：客户仅拥有业务数据及为客户专属界面/业务规则生成的定制交付物使用权（或该部分前景 IP），供应商保留全部基础平台软件、通用算法、开发工具及通用技术改进的排他所有权。
+    fallback_guidance: 客户可获定制业务脚本成果所有权，但明确排除供应商在履约过程中形成的通用引擎、SDK、模型权重与可复用模块。
+    suggested_redline_zh: 供应商原有的基础 SaaS 平台、核心引擎、通用算法模型、开发工具及在履行本协议过程中改进形成的任何通用技术组件与行业通用知识（合称“供应商核心知识产权”）始终归供应商排他所有，不受本协议定制交付归属条款影响。
+    suggested_redline_en: "Vendor retains sole and exclusive ownership of all Vendor Background IP, core SaaS platform architecture, reusable software components, general algorithms, and platform improvements developed or enhanced during performance of this Agreement."
+    fallback_redline_zh: 仅客户业务专属配置及定制文档归客户所有，全部底层平台代码、通用模块与可复用框架知识产权永久归供应商所有。
+    fallback_redline_en: "Customer owns only customer-specific configurations; all underlying platform code and reusable modules remain Vendor's sole IP."
+    requires_any_context:
+      - "(?:intellectual property|platform|code|deliverable|知识产权|平台|源码|交付)"
+    trigger_patterns:
+      - "(?:all work product, underlying code|including Vendor's platform|all improvements.{0,30}owned by Customer|底层平台.{0,45}归客户|全部.{0,20}代码.{0,25}算法.{0,25}归客户)"
+    safe_patterns:
+      - "(?:Vendor retains.{0,30}Background IP|供应商.{0,20}核心知识产权.{0,10}归供应商)"

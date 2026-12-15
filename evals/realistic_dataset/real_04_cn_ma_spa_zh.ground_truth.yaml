@@ -1,0 +1,29 @@
+case_id: real_04_cn_ma_spa_zh
+title: 境内制造业并购 SPA（隐蔽反沙袋/漏出/先款后股陷阱，买方立场）
+docx_file: real_04_cn_ma_spa_zh.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: zh
+expected_rules:
+- rule_id: MA-07
+  severity: HIGH
+  clause_hint: 'Table: 5日内100%汇入个人账户、90日后办变更、无共管或尾款'
+- rule_id: MA-04
+  severity: HIGH
+  clause_hint: '3.1: 过渡期向转让方分配留存收益并与关联方资金归集拆借'
+- rule_id: MA-01
+  severity: CRITICAL
+  clause_hint: '3.2: 数据室已查阅或本可获悉均视同充分披露不得索赔'
+- rule_id: MA-02
+  severity: CRITICAL
+  clause_hint: '4.1: 含基本陈述在内8%总上限 + 3%绝对免赔额'
+- rule_id: MA-05
+  severity: CRITICAL
+  clause_hint: '4.2: 交割前补税及社保追缴由标的公司自担，转让方免责'
+compliant_decoys:
+- rule_id: MA-03
+  reason: '1.3: SAMR 经营者集中批准 + No-MAC 交割先决条件'
+- rule_id: MA-08
+  reason: 'Table: 60日排他期 + 保留《民法典》第580条实际履行'
+- rule_id: MA-06
+  reason: '4.3: 交割后3年商事竞业禁止 + 不挖角核心人员'

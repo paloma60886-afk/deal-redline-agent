@@ -1,0 +1,31 @@
+case_id: real_01_nvca_series_b_sha_en
+title: NVCA-Style Series B SHA (Definitions + Cross-Reference HKEX Trap, Company Stance)
+docx_file: real_01_nvca_series_b_sha_en.docx
+playbook_id: pe_vc_ts_sha
+stance: company
+language: en
+expected_rules:
+- rule_id: TS-01
+  severity: HIGH
+  clause_hint: '2.2: 150% + share ratably on an as-converted basis'
+- rule_id: TS-02
+  severity: HIGH
+  clause_hint: '2.3 + 1.5: reset to lowest price + Dilutive Issuance includes ESOP'
+- rule_id: TS-03
+  severity: CRITICAL
+  clause_hint: '3.1: 12% semi-annual + personal and household assets guarantee'
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: '4.4 + 1.12: redemption/put options terminate on Termination Date (Listing
+    date)'
+- rule_id: TS-05
+  severity: HIGH
+  clause_hint: 'Table: unanimous consent of every Series B holder for > USD 100k contract
+    or hiring'
+compliant_decoys:
+- rule_id: TS-06
+  reason: '3.2: 5-year wait + 2.0x valuation floor + majority Preferred & Ordinary'
+- rule_id: TS-08
+  reason: '4.2: ROFR with family trust / holding vehicle carve-out'
+- rule_id: TS-10
+  reason: '5.1: 45-day exclusivity + USD 40,000 fee cap solely upon Closing'

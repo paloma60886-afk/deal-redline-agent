@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8500.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_07_investor_stance_ts.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "investor",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-11",
+        "rule_title": "TS-11",
+        "risk_level": "HIGH",
+        "stance": "investor",
+        "action": "replace",
+        "para_id": "T01-R02-C02-P01",
+        "quote": "Preferred Shares shall carry no liquidation preference and shall rank pari passu with Ordinary Shares upon any Liquidity Event.",
+        "replacement": "Upon any Liquidity Event, holders of Preferred Shares shall be entitled to receive, prior and in preference to any distribution to holders of Ordinary Shares, an amount per share equal to the greater of 1x the Original Issue Price plus declared but unpaid dividends, or such amount as would have been payable had all Preferred Shares been converted into Ordinary Shares.",
+        "comment_summary": "Eliminating liquidation preference strips the Lead Investor of fundamental downside protection in a below-cost exit or liquidation.",
+        "legal_basis": "NVCA Model Legal Documents (Liquidation Preference) and standard venture capital investor protections",
+        "fallback_clause": "Accept 1x non-participating liquidation preference (greater of 1x OIP or as-converted proceeds) as the standard market compromise.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-11",
+        "rule_title": "TS-11",
+        "risk_level": "HIGH",
+        "stance": "investor",
+        "action": "replace",
+        "para_id": "T01-R03-C02-P01",
+        "quote": "Investors waive all anti-dilution protections; Company has no obligation to deliver financial statements prior to QIPO.",
+        "replacement": "Preferred Shares shall be entitled to broad-based weighted average anti-dilution protection (subject to customary ESOP and share split carve-outs). The Company shall deliver audited annual financial statements within 90 days after fiscal year-end and unaudited quarterly financial statements within 30 days after quarter-end, plus annual budgets.",
+        "comment_summary": "Waiving anti-dilution exposes the Investor to uncompensated down-round dilution, and removing financial reporting deprives the Investor of essential oversight and audit visibility.",
+        "legal_basis": "PRC Company Law shareholder right to know and NVCA standard Investor Rights / Anti-Dilution terms",
+        "fallback_clause": "Accept broad-based weighted average anti-dilution with customary carve-outs, and limit quarterly financial reporting and inspection rights to Major Investors meeting a minimum shareholding threshold.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-12",
+        "rule_title": "TS-12",
+        "risk_level": "HIGH",
+        "stance": "investor",
+        "action": "replace",
+        "para_id": "T01-R04-C02-P01",
+        "quote": "Prior to Listing, Founders may freely transfer or sell their shares to third parties without restriction and with no co-sale or tag-along rights for Investors.",
+        "replacement": "Prior to Listing, Founders shall not transfer or sell any of their shares to third parties without the prior written consent of the Majority Preferred Shareholders (excluding customary permitted transfers to wholly-owned entities or family trusts), and any permitted third-party sale shall be subject to the Investors' Right of First Refusal and pro-rata Co-Sale (Tag-Along) Right.",
+        "comment_summary": "Allowing Founders to freely cash out pre-Listing without lock-up or Investor co-sale rights breaks alignment and leaves the Investor trapped in the Company.",
+        "legal_basis": "Standard venture capital Investor protection (NVCA Right of First Refusal and Co-Sale Agreement)",
+        "fallback_clause": "Permit limited Founder secondary liquidity (e.g., up to 10%-15% of vested shares) after a 2-year lock-up solely with Majority Preferred consent, while preserving ROFR and pro-rata Co-Sale rights on all non-exempt transfers.",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

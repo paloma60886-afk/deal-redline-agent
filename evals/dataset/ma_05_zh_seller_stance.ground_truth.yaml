@@ -1,0 +1,14 @@
+case_id: ma_05_zh_seller_stance
+title: 境内并购 SPA（卖方立场 · 无限生存期/赔付 + 买方融资退出）
+docx_file: ma_05_zh_seller_stance.docx
+playbook_id: cn_ma_spa
+stance: seller
+language: zh
+expected_rules:
+- rule_id: MA-09
+  severity: CRITICAL
+  clause_hint: 永久生存期 + 无限连带赔偿 + 含间接/惩罚性损失
+- rule_id: MA-10
+  severity: HIGH
+  clause_hint: MAC 包含宏观/行业波动 + 买方融资先决条件
+compliant_decoys: []

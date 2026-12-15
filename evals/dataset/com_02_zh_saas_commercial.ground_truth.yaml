@@ -1,0 +1,20 @@
+case_id: com_02_zh_saas_commercial
+title: 中文 SaaS 订阅及定制开发协议（IP、续约、SLA、解约风险）
+docx_file: com_02_zh_saas_commercial.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: zh
+expected_rules:
+- rule_id: COM-05
+  severity: HIGH
+  clause_hint: 付费定制成果归供应商独占且无 IP 担保
+- rule_id: COM-06
+  severity: MEDIUM
+  clause_hint: 提前90天解约锁定的自动续期 + 随时单方修改条款
+- rule_id: COM-07
+  severity: MEDIUM
+  clause_hint: SLA 抵扣为唯一且排他救济且不得解除
+- rule_id: COM-08
+  severity: MEDIUM
+  clause_hint: 供应商提前15日任意解约且立即断供无过渡
+compliant_decoys: []

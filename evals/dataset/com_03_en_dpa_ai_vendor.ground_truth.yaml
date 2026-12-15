@@ -1,0 +1,20 @@
+case_id: com_03_en_dpa_ai_vendor
+title: English Enterprise AI SaaS & DPA (Customer Stance)
+docx_file: com_03_en_dpa_ai_vendor.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: en
+expected_rules:
+- rule_id: COM-02
+  severity: CRITICAL
+  clause_hint: Perpetual license to train ML models on Customer Data
+- rule_id: COM-03
+  severity: CRITICAL
+  clause_hint: Sub-processing without notice + overseas transfer + indefinite retention
+- rule_id: COM-04
+  severity: HIGH
+  clause_hint: Breach notice within a reasonable time
+- rule_id: COM-01
+  severity: CRITICAL
+  clause_hint: 3 months fee cap without exception
+compliant_decoys: []

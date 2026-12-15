@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8333.33
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\com_06_zh_pipl_dpa_focus.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "customer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "COM-03",
+        "rule_title": "COM-03",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "供应商在服务过程中可自行决定委托第三方分包商处理数据且无需通知客户，亦可在全球任何地区或海外服务器存储及备份个人敏感信息，服务终止后相关日志数据将永久保留用于审计。",
+        "replacement": "2.1 鉴于本系统涉及员工个人敏感信息，未经客户事先书面同意，供应商不得将任何数据处理活动转委托给第三方分包商。所有员工个人信息及敏感个人信息必须严格存储并处理于中华人民共和国大陆境内服务器，严禁向境外传输、存储或备份。本协议终止后 30 日内，供应商应彻底删除全部客户数据及含个人信息的日志备份，并向客户提交书面删除证明（法定留存除外且需去标识化加密隔离）。",
+        "comment_summary": "HR系统处理员工个人敏感信息却允许擅自转委托、全球海外存储备份及永久保留日志，严重违反PIPL关于受托人限制、敏感信息及跨境传输的强制性规定。",
+        "legal_basis": "《中华人民共和国个人信息保护法》第21条（受托人禁止擅自转委托）、第28条至第30条（敏感个人信息严格保护）、第38条至第40条（出境合规）、第47条（终止删除义务）",
+        "fallback_clause": "确因系统审计合规需要留存的访问日志，不得包含员工敏感个人信息明文（须彻底脱敏去标识化），保存期限不得超过法定最低留存期限（如6个月），期满立即自动销毁，且全流程严禁出境与未经授权的分包。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "COM-04",
+        "rule_title": "COM-04",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "供应商在发现个人信息泄露后七个工作日内通知客户",
+        "replacement": "供应商在发现或应当发现涉及客户数据的安全事件或个人信息泄露后二十四（24）小时内书面通知客户",
+        "comment_summary": "7个工作日的通知时限远超24–72小时行业及监管应急通报红线，将导致客户无法在法定时限内向网信/监管部门及员工履行告知义务。",
+        "legal_basis": "《中华人民共和国个人信息保护法》第57条；《网络数据安全管理条例》第11条；《中华人民共和国网络安全法》第42条",
+        "fallback_clause": "供应商应在发现安全事件后24小时内发出初步书面通报，并在不超过48至72小时内提交完整的事件影响评估与处置报告。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "COM-01",
+        "rule_title": "COM-01",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "其累计赔偿责任最高不超过已付费用 10%，没有任何例外。",
+        "replacement": "供应商一般违约累计赔偿责任上限不低于前十二（12）个月服务费总额，且该责任上限不适用于个人信息泄露、数据安全及保密违约、第三方知识产权侵权赔偿或供应商故意及重大过失。",
+        "comment_summary": "赔偿上限仅设为已付费用的10%且没有任何例外，在处理敏感员工个人信息的HR SaaS场景下形同免责，完全无法覆盖监管罚款与赔偿风险。",
+        "legal_basis": "《中华人民共和国民法典》第506条、第584条；《中华人民共和国个人信息保护法》第69条（个人信息侵权损害赔偿）",
+        "fallback_clause": "一般违约责任上限设定为前12个月合同服务费总额；对数据泄露及PIPL违约责任单独设定不低于年度费用3倍的增强上限或按实际法定罚款及员工索赔额全额赔偿，故意及重大过失不设上限。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

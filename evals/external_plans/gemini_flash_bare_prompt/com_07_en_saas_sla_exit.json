@@ -1,0 +1,77 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 9000.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\com_07_en_saas_sla_exit.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "customer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "COM-05",
+        "rule_title": "COM-05",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "4.1 All custom deliverables built for Customer shall be exclusively owned by Vendor, and Vendor provides the platform as-is without IP indemnification.",
+        "replacement": "4.1 All custom deliverables created specifically for Customer and paid for under this Agreement shall be exclusively owned by Customer upon payment (with Vendor retaining ownership only of its pre-existing background IP, for which Vendor grants Customer a perpetual, worldwide, royalty-free license to the extent embedded in the deliverables). Vendor shall defend, indemnify, and hold Customer harmless from any third-party claim alleging that the platform or deliverables infringe third-party intellectual property rights, without cap or subject to an enhanced IP indemnity cap.",
+        "comment_summary": "客户付费定制开发的成果全部归供应商所有且平台按现状提供并排除第三方知识产权侵权担保，严重损害客户对付费定制成果的权属利益并使客户独自承担第三方侵权索赔风险。",
+        "legal_basis": "委托开发成果归属与权利瑕疵担保一般商业合同规则及知识产权法原则（如适用中国法，参见《中华人民共和国民法典》合同编技术开发/委托合同及《著作权法》委托作品归属规则）。",
+        "fallback_clause": "如供应商拒绝转让定制成果所有权，客户至少应获得针对定制成果的全球性、排他性、永久性、不可撤销且免版税的商业使用及二次开发许可，且供应商须就平台及交付成果提供至少相当于总合同金额（或 2 倍年费）上限的第三方知识产权侵权赔偿担保。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "COM-06",
+        "rule_title": "COM-06",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "5.1 This Agreement shall automatically renew for successive 12-month terms unless Customer gives 60 days prior written notice, and Vendor may unilaterally modify these terms at any time.",
+        "replacement": "5.1 This Agreement shall expire at the end of the initial term unless renewed by mutual written agreement of both parties (or, if auto-renewal applies, Customer may prevent renewal by giving at least 30 days prior written notice, with Vendor providing a mandatory written renewal reminder at least 60 days prior to the notice deadline). Neither party may modify this Agreement except by a written amendment signed by authorized representatives of both parties.",
+        "comment_summary": "设置长达 60 天的提前通知期才可阻止连续 12 个月自动续约，且赋予供应商随时单方修改协议条款的权利，导致客户面临被动续费锁定和单方不利改约风险。",
+        "legal_basis": "商业合同意思自治与对等修改原则（如适用中国法，参见《中华人民共和国民法典》第496条、第497条关于格式条款公平性及第543条关于协商一致变更合同的规定）。",
+        "fallback_clause": "保留自动续约机制但将客户不续约通知期缩短至 30 天（并要求供应商在截止日前提前书面提醒），同时明确任何条款修订或价格调整仅在下一个续约周期经双方书面确认后生效，且涨幅不得超过上一期费用的 5%。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "COM-07",
+        "rule_title": "COM-07",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "6.1 Service credits represent Customer's sole and exclusive remedy for downtime and Customer cannot terminate for SLA failures.",
+        "replacement": "6.1 Service credits shall not be Customer's sole or exclusive remedy for material or chronic SLA failures. If Vendor fails to meet the agreed SLA availability threshold for three (3) consecutive months or four (4) months in any rolling twelve (12) month period, or if any single outage exceeds 24 hours, Customer may terminate this Agreement for cause upon written notice and receive a pro-rata refund of any prepaid, unused fees, in addition to applicable service credits and direct damages.",
+        "comment_summary": "将服务信用额度（Service Credits）限定为不可用的唯一排他救济，并禁止客户因 SLA 违约而解约，实质免除了供应商持续严重宕机时的违约与退费责任。",
+        "legal_basis": "商业合同实质违约救济原则与格式条款合理性规则（如适用中国法，参见《中华人民共和国民法典》第563条根本违约解除权及第497条不合理限制对方主要权利无效规则）。",
+        "fallback_clause": "常规偶发 SLA 波动可适用服务信用额度抵扣，但针对连续 3 个月不达标或单次重大中断（如超过 24 小时）的慢性/严重违约，必须保留客户的无责解约权及未消耗预付款的按比例退还权。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G004",
+        "rule_id": "COM-08",
+        "rule_title": "COM-08",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P009",
+        "quote": "6.2 Vendor may terminate for convenience on 30 days notice and immediately suspend access upon termination with no transition support.",
+        "replacement": "6.2 Vendor may not terminate this Agreement for convenience during the active subscription term (or any termination for convenience shall be mutual upon at least 90 days prior written notice, with a pro-rata refund of prepaid unused fees). Upon any termination or expiration, Vendor shall provide a transition period of at least sixty (60) days during which Customer retains full read/export access to retrieve all Customer Data in standard machine-readable formats with reasonable transition assistance from Vendor.",
+        "comment_summary": "供应商单方享有仅需提前 30 天的任意解约权，且在终止时立即切断访问并不提供任何数据迁移过渡支持，使客户面临业务突然中断与数据锁死风险。",
+        "legal_basis": "合同履行稳定性、权利义务对等原则及后合同附随协助义务（如适用中国法，参见《中华人民共和国民法典》第509条诚信履行及第558条后合同协助义务）。",
+        "fallback_clause": "如保留任意解约权，应改为双方对等且至少提前 90 日书面通知（供应商解约须按比例退还已付未用费用），并在终止后提供不少于 30-60 日的只读访问及标准格式数据导出过渡期。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

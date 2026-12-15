@@ -1,0 +1,20 @@
+case_id: com_07_en_saas_sla_exit
+title: English Enterprise SaaS Commercial, SLA & Exit Review
+docx_file: com_07_en_saas_sla_exit.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: en
+expected_rules:
+- rule_id: COM-05
+  severity: HIGH
+  clause_hint: Custom deliverables owned by Vendor & no IP indemnity
+- rule_id: COM-06
+  severity: MEDIUM
+  clause_hint: 60-day opt-out auto-renewal & unilateral modification
+- rule_id: COM-07
+  severity: MEDIUM
+  clause_hint: Service credits sole remedy & cannot terminate
+- rule_id: COM-08
+  severity: MEDIUM
+  clause_hint: Vendor 30-day termination for convenience & no transition
+compliant_decoys: []

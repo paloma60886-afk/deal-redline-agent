@@ -1,0 +1,22 @@
+case_id: pe_05_zh_hkex_pre_ipo
+title: 中文港股 Pre-IPO 特殊权利合规审阅（HK IPO 律师视角）
+docx_file: pe_05_zh_hkex_pre_ipo.docx
+playbook_id: pe_vc_ts_sha
+stance: hk_ipo_counsel
+language: zh
+expected_rules:
+- rule_id: TS-03
+  severity: HIGH
+  clause_hint: 16% 复利回购
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: 回购权/撤资权于上市完成之时才终止（违反 A1 递表前终止红线）
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: 否决权与反稀释权上市后仍继续有效
+- rule_id: TS-09
+  severity: HIGH
+  clause_hint: 未来任何一轮无上限 MFN
+compliant_decoys:
+- rule_id: TS-08
+  reason: 家族信托与重组豁免合规

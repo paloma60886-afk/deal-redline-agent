@@ -1,0 +1,13 @@
+case_id: ma_06_en_seller_stance
+title: English SPA (Seller Stance · Financing Out & Over-Broad MAC + Safe Cap)
+docx_file: ma_06_en_seller_stance.docx
+playbook_id: cn_ma_spa
+stance: seller
+language: en
+expected_rules:
+- rule_id: MA-10
+  severity: HIGH
+  clause_hint: Buyer financing condition & macro/market MAC
+compliant_decoys:
+- rule_id: MA-09
+  reason: Liability capped at net proceeds and excludes indirect damages

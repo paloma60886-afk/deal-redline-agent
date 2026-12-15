@@ -1,0 +1,13 @@
+case_id: real_02_hkex_pre_ipo_sha_zh
+title: 港股 Pre-IPO 股东协议（联交所上市律师视角 · 隐蔽 A1/上市节点错配）
+docx_file: real_02_hkex_pre_ipo_sha_zh.docx
+playbook_id: pe_vc_ts_sha
+stance: hk_ipo_counsel
+language: zh
+expected_rules:
+- rule_id: TS-04
+  severity: CRITICAL
+  clause_hint: '3.2: 赎回请求权仅于挂牌上市日方告解除，且知情权/优先认购权上市后12个月继续有效'
+compliant_decoys:
+- rule_id: TS-03
+  reason: '2.2: 8%单利且严格以股权变现价值为限，不涉及个人或家庭财产'

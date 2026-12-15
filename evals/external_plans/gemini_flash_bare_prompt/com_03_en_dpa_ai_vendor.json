@@ -1,0 +1,77 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8333.33
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\com_03_en_dpa_ai_vendor.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "customer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "COM-02",
+        "rule_title": "COM-02",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "Customer grants Vendor a perpetual, irrevocable, worldwide license to use Customer Data and anonymized inputs to train and fine-tune Vendor's proprietary machine learning models.",
+        "replacement": "3.1 Customer retains all right, title, and interest in and to Customer Data, inputs, and outputs. Vendor is granted only a limited, non-exclusive, revocable license during the Term to process Customer Data strictly as necessary to provide the Services to Customer. Vendor shall not use any Customer Data (whether anonymized, de-identified, or otherwise) to train, fine-tune, or improve any machine learning or AI models.",
+        "comment_summary": "赋予供应商永久、不可撤销的全球许可使用客户数据及匿名化输入训练自有AI模型，导致客户数据控制权及商业秘密丧失风险。",
+        "legal_basis": "PRC Civil Code Art. 127 & Art. 501; PRC Anti-Unfair Competition Law Art. 9; Interim Measures for the Management of Generative AI Services Art. 7",
+        "fallback_clause": "Vendor may only use aggregated, irreversibly anonymized operational telemetry (excluding any Customer business content, prompts, or outputs) for service stability and security monitoring, with AI model training strictly prohibited.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "COM-03",
+        "rule_title": "COM-03",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P005",
+        "quote": "Vendor may engage any third-party sub-processor at its sole discretion without notice, transfer Customer Data overseas outside PRC, and retain backups indefinitely after termination.",
+        "replacement": "3.2 Vendor shall not engage any third-party sub-processor without Customer's prior written consent and shall remain fully liable for any sub-processor's acts and omissions. All Customer Data and personal information shall be stored and processed exclusively within the mainland of the PRC and shall not be transferred overseas without Customer's prior written authorization and completion of statutory cross-border transfer procedures. Upon termination, Vendor shall permanently delete all Customer Data and backups within thirty (30) days and provide written certification of deletion.",
+        "comment_summary": "未经通知与同意即可任意转委托分包商、将境内数据跨境传输及终止后无限期保留备份，违反中国PIPL关于受托人义务的核心合规要求。",
+        "legal_basis": "PRC Personal Information Protection Law (PIPL) Art. 21 (sub-processing), Arts. 38-40 (cross-border transfer), Art. 47 (mandatory deletion upon termination)",
+        "fallback_clause": "Vendor may use pre-approved sub-processors listed in an agreed schedule (with 30 days' prior written notice and Customer's right to object for any updates), keep all PRC personal information localized within mainland PRC, and purge archival backups on a rolling cycle not exceeding 90 days post-termination under strict encryption.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "COM-04",
+        "rule_title": "COM-04",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P007",
+        "quote": "Vendor shall inform Customer within a reasonable time using commercially reasonable efforts following any confirmed data breach.",
+        "replacement": "5.1 Vendor shall notify Customer in writing without undue delay and in any event within twenty-four (24) hours (and no later than 48 hours) after becoming aware of any actual or reasonably suspected Security Incident or personal data breach, and shall provide timely updates and full cooperation for regulatory notifications.",
+        "comment_summary": "仅承诺以商业合理努力在合理时间内通知已确认的数据泄露，缺乏24–72小时量化硬指标，且起算点滞后至“已确认”。",
+        "legal_basis": "PRC PIPL Art. 57; PRC Cybersecurity Law Art. 42; PRC Regulations on Network Data Security Management Art. 11",
+        "fallback_clause": "Vendor shall provide initial written notice within twenty-four (24) hours of discovery of any Security Incident affecting Customer Data, and in any event no later than forty-eight (48) to seventy-two (72) hours with a detailed incident report.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G004",
+        "rule_id": "COM-01",
+        "rule_title": "COM-01",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "Under no circumstances shall Vendor's aggregate liability exceed three (3) months fees paid prior to the claim, without exception including data breaches or IP claims.",
+        "replacement": "5.2 Except for the excluded claims below, Vendor's aggregate liability under this Agreement shall be capped at twelve (12) months of fees paid or payable prior to the claim. Nothing in this Agreement shall limit or cap Vendor's liability for: (a) data breaches, confidentiality breaches, or violations of data protection/PIPL obligations; (b) third-party IP infringement indemnification; or (c) gross negligence, willful misconduct, or fraud.",
+        "comment_summary": "3个月服务费的责任上限过低，且未将数据泄露、PIPL违规及第三方IP侵权列为例外，无法覆盖客户核心敞口。",
+        "legal_basis": "PRC Civil Code Art. 506 (invalidity of liability exclusions for willful misconduct or gross negligence causing property loss) & Art. 584",
+        "fallback_clause": "General liability cap of 12 months' fees, with a super-cap of 2x–3x annual fees for data protection and confidentiality breaches, and uncapped liability for third-party IP indemnification, gross negligence, and willful misconduct.",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

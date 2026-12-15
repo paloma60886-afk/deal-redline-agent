@@ -1,0 +1,326 @@
+playbook_id: pe_vc_ts_sha
+name: 股权投融资条款清单与股东协议审查手册（含港股上市前特殊权利合规）
+name_en: PE/VC Term Sheet & SHA Playbook (incl. HKEX Pre-IPO Special Rights)
+version: "1.0.0"
+jurisdiction: PRC / Hong Kong / Cayman
+languages:
+  - en
+  - zh
+supported_stances:
+  - company
+  - investor
+  - hk_ipo_counsel
+
+rules:
+  - rule_id: TS-01
+    title: 清算优先权（参与分配 / 倍数过高）
+    title_en: Liquidation Preference (Participating / Excessive Multiple)
+    category: Economic Rights
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: HIGH
+    legal_basis: 市场惯例（早期/成长期股权融资标准为 1x 非参与分配）；《全国法院民商事审判工作会议纪要》及相关公司法司法实践
+    description: 投资方要求超过 1 倍（如 1.5x、2x）的清算优先额，或在拿回优先清算额后继续按持股比例参与剩余财产分配（Participating / Double-Dipping），严重摊薄创始人与普通股团队在并购或清算退出时的收益。
+    walk_away_redline: 拒绝超过 1x 的清算倍数且拒绝无上限的完全参与分配（Uncapped Participating）。
+    primary_revision_guidance: 修改为“1 倍（1x）原始投资额加已宣布未派发股息，与按转换后普通股比例可分得金额两者孰高（1x non-participating）”。
+    fallback_guidance: 若投资方坚持参与分配，必须设定参与分配总额上限（如 2x–3x 原始投资额 Cap），超过后转为普通股按比例分配。
+    suggested_redline_zh: 投资方有权优先于普通股股东获得相当于其原始投资额一（1）倍（1x）加已宣布但尚未派发的股息之金额，或按转换后普通股持股比例可分配的清算所得（两者以较高者为准，即 1x 非参与优先分配）。
+    suggested_redline_en: "Each holder of Preferred Shares shall be entitled to receive, prior and in preference to Ordinary Shares, an amount equal to the greater of (i) 1x the Original Issue Price plus declared and unpaid dividends, or (ii) such amount per share as would have been payable had all Preferred Shares been converted into Ordinary Shares immediately prior to such Liquidation Event (1x non-participating)."
+    fallback_redline_zh: 投资方按 1x 原始投资额优先受偿后，可按转换后持股比例参与剩余财产分配，但其累计获得的清算分配总额以原始投资额的二点五（2.5）倍为上限。
+    fallback_redline_en: "After payment of 1x the Original Issue Price, holders of Preferred Shares may participate pro rata with Ordinary Shares until aggregate proceeds reach a cap of 2.5x the Original Issue Price."
+    requires_any_context:
+      - "(?:liquidation|清算|deemed liquidation|视同清算)"
+    trigger_patterns:
+      - "(?:participat(?:e|ing)|double[- ]dip|参与剩余|参与分配|双重分配)"
+      - "(?:1\\.5x|2x|2\\.5x|3x|1\\.5倍|2倍|二倍|3倍|三倍|两倍).{0,40}(?:issue price|investment|投资额|本金|preference|优先)"
+      - "(?:thereafter|afterwards|此后|剩余部分).{0,60}(?:pro rata|按比例|共同分配)"
+    safe_patterns:
+      - "(?:non[- ]participating|非参与|不参与剩余)"
+      - "(?:greater of.{0,40}1x|1x.{0,40}as converted|两者以较高者为准|二者孰高)"
+
+  - rule_id: TS-02
+    title: 反稀释保护（完全棘轮条款）
+    title_en: Anti-Dilution Protection (Full Ratchet)
+    category: Economic Rights
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: HIGH
+    legal_basis: 市场惯例（NVCA / HKVCA 标准条款为广义加权平均 Broad-Based Weighted Average）
+    description: 存在完全棘轮（Full Ratchet）反稀释机制，即只要后续出现哪怕极小金额的低价融资，前轮全部优先股转换价格均直接下调至该最低价，极易导致创始人股权在过桥融资中发生雪崩式稀释；或未豁免员工持股计划（ESOP）、拆股等常规发行。
+    walk_away_redline: 坚决拒绝完全棘轮（Full Ratchet），必须设置 ESOP 等常规豁免发行（Excluded Issuances）。
+    primary_revision_guidance: 将反稀释公式改为“广义加权平均（Broad-Based Weighted Average）”，并明确列出 ESOP、股息派发、战略合作认股权证等豁免情形。
+    fallback_guidance: 至多接受狭义加权平均（Narrow-Based Weighted Average），或仅在约定较短时间窗口内对大额折价发行适用。
+    suggested_redline_zh: 如公司后续以低于本轮转换价格的价格进行融资（降价融资），本轮优先股的转换价格应按广义加权平均（Broad-Based Weighted Average）公式进行调整，且经董事会批准的员工持股计划（ESOP）、股份拆细或合并等常规发行予以豁免。
+    suggested_redline_en: "In the event of a down-round issuance at a price below the applicable Conversion Price, the Conversion Price shall be adjusted on a broad-based weighted average basis, subject to customary carve-outs including Board-approved ESOP issuances, share splits, and strategic issuances."
+    fallback_redline_zh: 转换价格按狭义加权平均公式调整，且员工股权激励计划预留池（不超过投后总股本的 15%）及经投资方同意的常规发行不触发反稀释调整。
+    fallback_redline_en: "Adjustment shall be calculated on a narrow-based weighted average basis with customary carve-outs for Board-approved ESOP up to 15% of post-closing share capital."
+    requires_any_context:
+      - "(?:anti[- ]dilution|反稀释|conversion price|转股价格|转换价格)"
+    trigger_patterns:
+      - "(?:full[- ]ratchet|完全棘轮|全棘轮)"
+      - "(?:adjusted directly to|reset directly to|直接下调至|直接重设为).{0,50}(?:lowest|new|lower|最低|新)"
+      - "(?:no carve[- ]out|without exception for ESOP|包括员工持股|不设任何豁免)"
+    safe_patterns:
+      - "(?:broad[- ]based weighted average|广义加权平均)"
+
+  - rule_id: TS-03
+    title: 回购触发条件与创始人无限连带个人责任
+    title_en: Redemption & Founder Personal Liability Overreach
+    category: Exit & Founder Protection
+    applies_to_stances:
+      - company
+      - hk_ipo_counsel
+    risk_level_by_stance:
+      company: CRITICAL
+      hk_ipo_counsel: HIGH
+    legal_basis: 《公司法》及最高法《九民纪要》第 5 条（对赌协议减资程序约束）；《民营经济促进法》及个人破产风险隔离惯例
+    description: 要求创始人承担个人无限连带责任回购义务，或设定过高的复利回购利率（>=12%）、过短的合格上市（QIPO）期限（<=2–3 年），将使创始人面临倾家荡产的个人债务风险。
+    walk_away_redline: 禁止创始人以其个人及家庭全部资产承担无限连带回购责任，必须限定为仅以其届时直接或间接持有的公司股权价值为限。
+    primary_revision_guidance: 删除创始人个人无限连带责任，明确回购责任由公司承担（受限于法定可分配利润/减资程序），创始人仅以其届时持有公司股权的公允变现价值为限承担补充责任；利率改为单利 6%–8%/年。
+    fallback_guidance: 仅在创始人发生经生效判决认定的欺诈或故意重大违约时，方突破股权价值上限。
+    suggested_redline_zh: 如发生回购事件，公司应以届时合法可用的资金按原始投资额加每年百分之八（8%）单利（扣除已支付股息）进行回购。除创始人存在经司法裁判认定的故意欺诈外，创始人的任何回购或连带责任应严格以该创始人届时直接或间接持有的公司股权变现价值为上限，不涉及创始人其他个人或家庭财产。
+    suggested_redline_en: "Upon a Redemption Event, the Company shall redeem the Preferred Shares out of legally available funds at 1x Original Issue Price plus 8% simple interest per annum. Absent adjudicated intentional fraud, the Founders' liability shall be strictly capped at the realizable value of the Company equity then held directly or indirectly by such Founder."
+    fallback_redline_zh: 公司与创始人共同承担回购义务，利率为每年百分之八（8%）单利，但创始人个人责任以其所持公司股权对应净资产或变现所得为限（故意欺诈除外）。
+    fallback_redline_en: "Founders' redemption obligation shall be limited to 8% simple interest and strictly non-recourse to personal assets other than their equity holdings in the Company, absent fraud."
+    requires_any_context:
+      - "(?:redemption|repurchase|回购|赎回|对赌)"
+    trigger_patterns:
+      - "(?:unlimited personal liability|personal joint and several liability|personally and jointly liable|个人无限连带责任|无限连带责任|全部个人及家庭财产)"
+      - "(?:1[2-9]|[2-9]\\d)%\\s*(?:per annum|p\\.a\\.|年化|复利|compound)"
+      - "(?:compounded annually|按年复利|复利计算)"
+    safe_patterns:
+      - "(?:capped at.{0,40}equity|limited to.{0,40}shares|(?<!不)(?:仅|严格)?以.{0,20}股权.{0,12}为限|不涉及.{0,15}个人.{0,10}财产)"
+
+  - rule_id: TS-04
+    title: 港股上市前特殊权利终止与恢复机制（HKEX 合规红线）
+    title_en: HKEX Pre-IPO Special Rights Termination & Restoration Compliance
+    category: HKEX Listing Compliance
+    applies_to_stances:
+      - company
+      - hk_ipo_counsel
+    risk_level_by_stance:
+      company: CRITICAL
+      hk_ipo_counsel: CRITICAL
+    legal_basis: 联交所《新上市申请人指南》（Guide for New Listing Applicants）第 4.2 章（原 HKEX-GL43-12 指引）：撤资权/回购权须于递交上市申请（A1 Filing）时或之前终止；其他特殊权利须于上市时终止。
+    description: 港股上市规则严禁投资方在上市后保留任何非全体股东共享的特殊权利，且撤资权（回购权/赎回权）必须在正式递交 A1 上市申请之日或之前终止（仅可约定在上市申请撤回/失效等特定情形下恢复），不能等到“上市时（upon Listing）”才终止，亦不得允许某些特殊权利在上市后继续存续。
+    walk_away_redline: 任何约定“回购权/撤资权在上市完成时终止”或“优先权/否决权在上市后继续有效”的条款均为联交所合规硬伤（A1 递表障碍）。
+    primary_revision_guidance: 严格区分两类时间节点：（1）撤资权/回购权必须在公司向联交所正式提交上市申请（A1 Filing）当日或之前自动终止，仅可在申请被撤回、拒绝或失效满一定期限后恢复；（2）其他一切特殊权利最迟于上市（Listing）完成之时自动且不可逆地终止。
+    fallback_guidance: 不可突破联交所规则底线；若投资方对恢复条件有诉求，可细化“A1 递交后 12–18 个月内未完成上市或申请撤回”时撤资权自动恢复。
+    suggested_redline_zh: 为符合香港联合交易所（HKEX）上市合规要求，各方不可撤销地同意：（一）投资方享有的全部撤资权及回购/赎回权，应于公司首次向香港联交所正式递交上市申请（A1 Filing）之日或之前自动终止，仅在上市申请被撤回、被拒绝、失效或自递表之日起十八（18）个月内未能完成上市时方可自动恢复；（二）除上述撤资权外，本协议项下投资方享有的其他全部特殊权利（包括但不限于优先清算权、反稀释权、一票否决权、知情权及董事提名权）最迟应于公司股份在联交所正式挂牌上市（Listing）之时自动且永久终止，自上市后全体股东享有同等股东权利。
+    suggested_redline_en: "In compliance with Chapter 4.2 of the HKEX Guide for New Listing Applicants (formerly HKEX-GL43-12): (a) all divestment and redemption rights shall automatically terminate on or prior to the date of the first formal submission of the listing application (A1 Filing) to HKEX, and may only be restored if such listing application is withdrawn, rejected, or lapses; and (b) all other special rights granted to the Investors shall automatically and permanently terminate upon Listing, such that all shareholders rank pari passu post-Listing."
+    fallback_redline_zh: 撤资权及回购权于公司向联交所递交 A1 上市申请前一日自动终止（若 A1 申请撤回、被拒或满 12 个月失效则恢复）；其余全部特殊权利于上市完成时自动终止。
+    fallback_redline_en: "Divestment rights terminate immediately prior to A1 Filing (restorable upon withdrawal, rejection, or lapse after 12 months); all other special rights terminate automatically upon Listing."
+    requires_any_context:
+      - "(?:special right|divestment|redemption|IPO|Listing|A1|HKEX|港股|联交所|特殊权利|上市)"
+    trigger_patterns:
+      - "(?:divestment|redemption|repurchase|撤资权|回购权|赎回权).{0,100}(?:terminate(?:s)?\\s+(?:only\\s+)?upon\\s+(?:the\\s+)?(?:completion\\s+of\\s+)?(?:Listing|IPO)|于.{0,20}上市(?:完成)?(?:之)?时(?:方才|才)?(?:自动)?终止)"
+      - "(?:special rights?|preferred rights?|veto|information rights?|特殊权利|否决权|知情权).{0,100}(?:survive|remain in effect|continue|继续有效|继续保留|在上市后仍)"
+      - "(?:no automatic termination|shall not terminate upon A1|不因递交上市申请而终止)"
+    safe_patterns:
+      - "^(?!.*(?:survive|remain in effect|continue after|rather than|instead of|而非|而不是|继续有效|在上市后仍)).*(?:on or prior to.{0,35}A1|prior to.{0,25}(?:first\\s+)?(?:formal\\s+)?(?:submission|filing)|递交.{0,15}A1.{0,20}(?:之日|前).{0,20}终止|提交上市申请.{0,15}(?:之日|前).{0,15}终止)"
+
+  - rule_id: TS-05
+    title: 保护性条款与一票否决权过度扩张
+    title_en: Overbroad Protective Provisions & Veto Rights
+    category: Governance
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: HIGH
+    legal_basis: 公司治理效率原则；投融资市场惯例（重大事项列举清单 + 金额门槛 + 持股比例日落条款）
+    description: 投资方要求对公司日常经营事项（如单笔小额合同、普通员工聘用、常规预算内支出）行使一票否决权，且未设置持股比例低于特定阈值（如 5%）时的权利日落条款（Sunset），将严重瘫痪公司正常运营效率。
+    walk_away_redline: 拒绝投资方对日常业务合同、非核心岗位招聘及合理预算内开支享有单独否决权。
+    primary_revision_guidance: 将否决权限定在核心公司治理及重大资产处置事项（如修改章程、增减资、并购重组、超额关联交易），提高金额门槛至人民币 500 万元以上，并增加“投资方持股低于 5% 时否决权自动终止”的日落条款。
+    fallback_guidance: 将审批层级从“单个投资方一票否决”调整为“合计持有过半数（>50%）优先股的股东批准”。
+    suggested_redline_zh: 仅涉及修改公司章程、增减注册资本、合并分立解散、年度预算外单笔或累计超过人民币 500 万元的重大资产处置或举债，须经合计持有过半数（>50%）优先股的股东同意；日常经营活动及预算内支出无须另行取得优先股股东审批。当投资方持股比例低于公司总股本的 5% 时，其上述否决权自动终止。
+    suggested_redline_en: "Protective provisions shall require the consent of holders of at least a majority (>50%) of the Preferred Shares (voting together as a single class) solely for fundamental corporate actions and unbudgeted transactions exceeding RMB 5,000,000, excluding ordinary-course operations, and shall automatically terminate if such Investor's shareholding falls below 5%."
+    fallback_redline_zh: 重大事项须经合计持有三分之二以上优先股股东批准，预算外重大开支门槛设为人民币 300 万元；投资方不再持有至少 3% 股份时对应治理否决权终止。
+    fallback_redline_en: "Material unbudgeted expenditure threshold set at RMB 3,000,000, subject to a 3% minimum shareholding sunset."
+    requires_any_context:
+      - "(?:protective provision|veto|reserved matter|保护性条款|一票否决|否决权|重大事项)"
+    trigger_patterns:
+      - "(?:any contract|any hiring|ordinary course|each expenditure|任何合同|日常经营|普通员工|任何开支|每笔支出).{0,60}(?:prior written consent|veto|consent of each|一票否决|书面同意)"
+      - "(?:RMB\\s*(?:100,000|500,000)|人民币\\s*(?:十万|五十万|10万|50万))"
+      - "(?:prior written consent of each|every Investor|每一名投资方|每一位投资人.{0,15}同意)"
+    safe_patterns:
+      - "(?:excluding ordinary[- ]course|日常经营.{0,15}(?:除外|无需|不适用)|falls below (?:3|5)%|持股.{0,10}低于\\s*(?:3|5)%)"
+
+  - rule_id: TS-06
+    title: 领售权（拖售权）缺少最低估值保护与触发门槛过低
+    title_en: Drag-Along Rights Without Valuation Floor
+    category: Exit Rights
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: HIGH
+    legal_basis: 市场惯例（防止投资方在低于成本或合理估值时强行贱卖公司）
+    description: 领售权允许少数或部分投资方在未设最低估值底价、且未获得创始人或董事会多数同意的情况下强行出售公司，可能导致创始人失去控股权且颗粒无收。
+    walk_away_redline: 拒绝无最低估值门槛且未设创始人/普通股多数批准条件的强制领售权。
+    primary_revision_guidance: 增加双重触发保障：（1）最低触发期限（交割满 4–5 年未上市）及最低出售估值门槛（不低于投后估值的 2 倍）；（2）须同时经持有过半数普通股的创始人及过半数优先股股东同意。
+    fallback_guidance: 保留合理估值底价（不低于最近一轮投后估值的 1.5 倍）与董事会多数批准机制，并确保普通股股东与优先股股东获得同等支付形式保护。
+    suggested_redline_zh: 仅当公司自交割日起满五（5）年仍未实现合格上市，且整体交易估值不低于公司最近一轮投后估值的二（2）倍时，经合计持有过半数优先股的股东及过半数普通股的创始人股东共同批准，方可行使领售权。
+    suggested_redline_en: "Drag-Along Rights may only be triggered after the fifth (5th) anniversary of Closing at a minimum valuation of at least 2.0x the post-money valuation of the latest financing round, and only upon the joint approval of holders of a majority of Preferred Shares and a majority of Ordinary Shares."
+    fallback_redline_zh: 领售权须满足交割满四（4）年未上市且交易估值不低于最近一轮投后估值 1.5 倍，并经董事会过半数（含创始人董事）批准方可行使。
+    fallback_redline_en: "Drag-Along requires 4 years post-Closing, minimum 1.5x latest round valuation, and Board approval including a Founder Director."
+    requires_any_context:
+      - "(?:drag[- ]along|领售权|拖售权|强卖权)"
+    trigger_patterns:
+      - "(?:at any time|at any price|without minimum valuation|regardless of valuation|任何时候|任何价格|无论估值|不设最低估值)"
+      - "(?:single Investor|any Investor|30%|25%|单个投资方|任一投资人).{0,50}(?:compel|force|drag|要求其他股东.{0,15}出售|强制出售)"
+    safe_patterns:
+      - "(?:minimum valuation|估值不低于|at least (?:1\\.5|2\\.0|2)x.{0,30}valuation|majority of Ordinary Shares|过半数普通股)"
+
+  - rule_id: TS-07
+    title: 创始人股权成熟期与竞业限制越界
+    title_en: Founder Vesting & Non-Compete Overreach
+    category: Governance & Founder Protection
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: HIGH
+    legal_basis: 《劳动合同法》第 23–24 条（竞业限制最长不超过 2 年且须按月支付经济补偿）；市场惯例（Good Leaver 保留已成熟股权 + 双重触发加速成熟）
+    description: 要求创始人全量股权从零重新开始 4–5 年成熟、未区分善意离职（Good Leaver）即按名义价格强行回购全部（含已成熟）股权，或设定超过法定 2 年上限且不付补偿金的竞业限制。
+    walk_away_redline: 拒绝公司/投资方对创始人“已成熟股权”以名义价格强行剥夺，拒绝超过 2 年且无经济补偿的违法竞业限制。
+    primary_revision_guidance: 确认交割时至少 25%–50% 创始人股份视为已即时成熟；区分 Good Leaver（保留已成熟股份，未成熟部分按公允价或双方协商处置）与 Bad Leaver；增加控制权变更+无故解雇的双重触发（Double-Trigger）100% 加速成熟；竞业限制严格控制在离职后不超过 2 年并依法支付经济补偿。
+    fallback_guidance: 交割即成熟 25%，余下 3 年按季度成熟；Good Leaver 已成熟股权保留，Bad Leaver 未成熟股权按原始出资额回购；竞业期严格锁定为法定 2 年内。
+    suggested_redline_zh: 交割日创始人所持股份的 30% 视为已即时成熟，剩余部分在交割后三（3）年内按月等额成熟。若创始人属善意离职（Good Leaver），其已成熟股份完整保留不受强制回购；若发生控制权变更且创始人在 12 个月内被无故解雇或被迫降薪离职（双重触发），其全部未成熟股份立即 100% 加速成熟。创始人离职后的竞业限制期限不超过两（2）年，且公司应按法定标准按月支付竞业限制经济补偿。
+    suggested_redline_en: "30% of Founders' shares shall vest immediately at Closing with the balance vesting monthly over 3 years, subject to Good Leaver retention of vested shares and 100% double-trigger acceleration upon a Change of Control plus involuntary termination. Post-termination non-compete shall not exceed two (2) years and shall include statutory monthly compensation."
+    fallback_redline_zh: 交割日 25% 股份即时成熟，余下分 3 年按季成熟；善意离职保留已成熟股权；离职后竞业限制不超过 2 年且公司须按月依法支付补偿金。
+    fallback_redline_en: "25% upfront vesting with 3-year quarterly vesting; Good Leaver keeps vested shares; non-compete capped at 2 years with statutory compensation."
+    requires_any_context:
+      - "(?:vesting|leaver|non[- ]compete|成熟|兑现|离职|竞业)"
+    trigger_patterns:
+      - "(?:all\\s+(?:vested\\s+and\\s+unvested|Founder)\\s+shares|全部.{0,10}(?:已成熟|股权).{0,25}(?:nominal|1 RMB|forfeit|没收|一元|名义价格))"
+      - "(?:non[- ]compete|竞业限制|竞业禁止).{0,60}(?:3 years|five years|5 years|perpetual|without compensation|三\\s*年|五\\s*年|3年|5年|永久|无须支付|无需支付|不支付补偿)"
+    safe_patterns:
+      - "(?:Good Leaver|善意离职).{0,50}(?:retain|keep|保留)"
+      - "(?:not exceed (?:two|2) years|不超过(?:两|二|2)\\s*年).{0,40}(?:compensation|补偿)"
+
+  - rule_id: TS-08
+    title: 优先认购权与优先购买权缺少常规豁免
+    title_en: Pre-emptive Right & ROFR Missing Permitted Transfer Carve-outs
+    category: Transfer & Shareholding
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: MEDIUM
+    legal_basis: 市场惯例（关联方转让、家族信托税务筹划与 ESOP 行权豁免）
+    description: 限制创始人一切股权转让行为，未保留向关联方、直系亲属家族信托或员工持股平台转让的豁免通道（Permitted Transfers），或给予过长的优先购买权（ROFR）响应期（>45 天），影响重组与日常激励落地。
+    walk_away_redline: 禁止阻塞上市前架构重组、家族信托安排及 ESOP 激励池落地的关联转让。
+    primary_revision_guidance: 增加 Permitted Transfers 豁免条款（允许创始人向全资控股实体、家族信托或经批准的员工持股平台转让，且累计不超过其持股一定比例可自由转让）；将 ROFR 响应期缩短至 20–30 个工作日。
+    fallback_guidance: 保留上市重组及家族信托豁免，并限定受让人签署加入协议（Deed of Adherence）承担同等约束。
+    suggested_redline_zh: 优先购买权及转让限制不适用于创始人基于税务筹划或上市架构重组需要向其全资持有主体、直系亲属或其设立的家族信托进行的转让，亦不适用于员工持股平台（ESOP）项下的常规授出（前提是受让人书面同意受本协议约束）；其他情形下优先购买权行使期限为收到书面通知后二十（20）个工作日。
+    suggested_redline_en: "Transfer restrictions and ROFR shall not apply to Permitted Transfers by Founders to wholly-owned entities, immediate family trusts, or restructuring vehicles, nor to ESOP grants (provided transferees execute a Deed of Adherence). ROFR exercise window shall be twenty (20) business days."
+    fallback_redline_zh: 创始人向其全资控股实体或经投资方合理同意的家族信托转让免于适用优先购买权，受让人须签署加入协议；ROFR 行使期为三十（30）日。
+    fallback_redline_en: "Permitted Transfers to wholly-owned entities or approved family trusts carved out subject to Deed of Adherence; 30-day ROFR window."
+    requires_any_context:
+      - "(?:right of first refusal|ROFR|transfer restriction|pre[- ]emptive|优先购买权|转让限制|优先认购)"
+    trigger_patterns:
+      - "(?:shall not transfer any shares.{0,40}without exception|prohibited from any transfer|不得以任何形式转让.{0,30}包括关联方|禁止一切转让)"
+      - "(?:(?:60|90)\\s*(?:days|calendar days)|六十日|九十日|60天|90天).{0,35}(?:exercise|ROFR|优先购买)"
+    safe_patterns:
+      - "(?:Permitted Transfer|(?:family trust|wholly[- ]owned|家族信托|全资).{0,25}(?:exempt|carved out|excluded|不适用|豁免|免于)|(?:not apply to|不适用于|豁免).{0,40}(?:family trust|wholly[- ]owned|家族信托|全资))"
+
+  - rule_id: TS-09
+    title: 无上限交叉轮次最惠国待遇（Uncapped MFN）
+    title_en: Uncapped Cross-Round Most Favored Nation (MFN)
+    category: Economic & Governance
+    applies_to_stances:
+      - company
+      - hk_ipo_counsel
+    risk_level_by_stance:
+      company: MEDIUM
+      hk_ipo_counsel: HIGH
+    legal_basis: 市场惯例及联交所合规（防止后续大额领投方权益无条件外溢，且避免引入不可控特殊权利）
+    description: 条款约定未来任何后续轮次投资人获得的更优惠权利自动、无条件适用于本轮投资方（且无时间与投资额门槛限制），会锁死公司未来融资谈判空间并导致特殊权利无限膨胀。
+    walk_away_redline: 拒绝跨越未来所有融资轮次的无条件永久 MFN。
+    primary_revision_guidance: 删除跨轮次 MFN，或仅限于“同一轮次交割（Same Round Closing）内其他投资人”。
+    fallback_guidance: 若仅限特定过渡期，明确 MFN 仅适用于交割后 6 个月内且估值不高于本轮的同条件融资，并于下一轮合格融资或 A1 递表时终止。
+    suggested_redline_zh: 本最惠国待遇（MFN）仅适用于本轮融资同一轮次内各交割批次的平价投资人，不适用于公司未来开展的后续各轮融资（Series B+ 及以后轮次）中的新投资人。
+    suggested_redline_en: "Most Favored Nation treatment shall apply solely among investors participating in the same financing round and shall not extend to any subsequent financing rounds."
+    fallback_redline_zh: 如未来 6 个月内公司以不高于本轮估值引入新投资人且未获批构成合格后续融资的，本轮投资方可选择适用同等优惠商业条款，但该权利自后续合格融资完成或递交上市申请时自动终止。
+    fallback_redline_en: "MFN limited to parity rounds within 6 months post-Closing at or below current valuation, terminating automatically upon a Qualified Subsequent Financing or A1 Filing."
+    requires_any_context:
+      - "(?:most favored nation|MFN|more favorable|最惠国|更优惠)"
+    trigger_patterns:
+      - "(?:any future|subsequent round|future financing|任何后续融资|未来任何一轮).{0,60}(?:automatically|entitled to|deemed to enjoy|自动享有|无条件适用)"
+    safe_patterns:
+      - "(?:same financing round|同一轮次|shall not extend to.{0,20}subsequent|不适用于.{0,15}后续)"
+
+  - rule_id: TS-10
+    title: 排他期过长与交易费用无上限兜底
+    title_en: Excessive Exclusivity & Uncapped Deal Expense Reimbursement
+    category: Deal Process
+    applies_to_stances:
+      - company
+    risk_level_by_stance:
+      company: MEDIUM
+    legal_basis: 市场惯例（早期/成长期 TS 排他期一般为 30–60 天；尽调费用通常设上限且仅在交割时由公司承担）
+    description: 排他期（No-Shop）长达 90–180 天，且约定无论交易是否交割（哪怕投资方自行放弃）公司均须无上限报销投资方的法律、财务尽调费用，严重损害融资方议价地位与现金流。
+    walk_away_redline: 拒绝超过 60 天的超长排他期，拒绝投资方单方退出时仍要求公司承担无上限尽调费用。
+    primary_revision_guidance: 将排他期缩短为 45 天（最多可因正式文件起草延期 15 天）；约定仅在交易顺利交割时由公司承担经合理审计的投资方尽调费用，且设定明确封顶金额（如人民币 30 万元或等值美元）。
+    fallback_guidance: 排他期不超过 60 天；费用封顶人民币 30–40 万元，且仅在交易交割或因公司恶意违约导致终止时承担。
+    suggested_redline_zh: 排他期为本条款清单签署之日起四十五（45）日（如双方已就正式交易文件核心条款达成一致，经书面确认可延长十五（15）日）。仅当本次交易顺利完成交割时，公司方承担投资方实际发生的合理尽调与律师费用，且累计报销总额以人民币 300,000 元为上限；如因投资方原因未能交割，各方自行承担各自费用。
+    suggested_redline_en: "Exclusivity shall run for forty-five (45) days from execution (extendable by 15 days if definitive documents are substantially agreed). Reasonable documented legal and due diligence fees of the Investor, capped at RMB 300,000, shall be borne by the Company solely upon Closing; otherwise each party bears its own costs."
+    fallback_redline_zh: 排他期为六十（60）日；仅在交割完成或因公司严重违反排他期条款导致交易终止时，公司承担以人民币 350,000 元为上限的投资方合理费用。
+    fallback_redline_en: "Exclusivity capped at 60 days; expenses capped at RMB 350,000 payable only upon Closing or material breach of exclusivity by the Company."
+    requires_any_context:
+      - "(?:exclusivity|no[- ]shop|expense|transaction cost|排他|费用|律师费)"
+    trigger_patterns:
+      - "(?:(?:90|120|180)\\s*(?:days|calendar days)|九十日|一百二十日|90天|120天|3个月|6个月).{0,40}(?:exclusivity|no[- ]shop|排他)"
+      - "(?:regardless of whether Closing occurs|whether or not the transaction closes|无论交易是否交割|均由公司承担).{0,50}(?:all|uncapped|without cap|全部|无上限)"
+    safe_patterns:
+      - "(?:solely upon Closing|仅在.{0,10}交割|capped at|上限为)"
+
+  - rule_id: TS-11
+    title: 投资方优先权与下游保护缺失（投资方视角）
+    title_en: Missing Downside Protections & Information Rights (Investor Stance)
+    category: Investor Protection
+    applies_to_stances:
+      - investor
+    risk_level_by_stance:
+      investor: CRITICAL
+    legal_basis: 私募股权投资风控底线（优先股核心经济保障、反稀释与投后知情权）
+    description: 融资方草案刻意删除优先清算权、反稀释保护及季度财务知情权/审计权，使投资方在后续低价融资或经营恶化时丧失基本 downside 保护。
+    walk_away_redline: 拒绝无优先清算顺位、无反稀释机制且无定期审计财务报告义务的普通股化投资条款。
+    primary_revision_guidance: 恢复 1x 非参与优先清算权、广义加权平均反稀释条款，以及月度运营快报、季度未审计财报、年度经审计财报与年度预算知情权及查账权。
+    fallback_guidance: 若遇强势独角兽项目，可接受 1x 非参与优先清算 + 广义加权平均反稀释 + 季度财报与年度审计报告。
+    suggested_redline_zh: 投资方优先股应享有 1 倍（1x）非参与优先清算权及广义加权平均反稀释保护；公司应于每季度结束后三十（30）日内向投资方提供未审计财务报表，于每会计年度结束后九十（90）日内提供经合格会计师事务所审计的年度财务报告，并赋予投资方合理现场查账权。
+    suggested_redline_en: "Preferred Shares shall carry a 1x non-participating liquidation preference and broad-based weighted average anti-dilution protection. The Company shall deliver quarterly unaudited financials within 30 days, annual audited financials within 90 days, and grant customary inspection rights."
+    fallback_redline_zh: 优先股享有 1x 非参与优先清算权与广义加权平均反稀释保护；公司按季度提供管理层财务报表及年度审计报告。
+    fallback_redline_en: "1x non-participating liquidation preference, broad-based weighted average anti-dilution, quarterly management accounts, and annual audited statements."
+    requires_any_context:
+      - "(?:liquidation|anti[- ]dilution|information right|financial statement|清算|反稀释|知情权|财务报告)"
+    trigger_patterns:
+      - "(?:no liquidation preference|pari passu with Ordinary|不享有优先清算|与普通股同等顺位)"
+      - "(?:no anti[- ]dilution|waive all anti[- ]dilution|不设反稀释|豁免全部反稀释)"
+      - "(?:no obligation to deliver financial|solely upon annual|无须提供季度|不承担定期财务汇报)"
+    safe_patterns:
+      - "(?:1x.{0,20}liquidation preference|broad[- ]based weighted average|audited financials within 90 days|年度审计报告)"
+
+  - rule_id: TS-12
+    title: 创始人锁定期缺失与共同出售权漏洞（投资方视角）
+    title_en: Missing Founder Lock-up & Co-Sale Protection (Investor Stance)
+    category: Investor Protection
+    applies_to_stances:
+      - investor
+    risk_level_by_stance:
+      investor: HIGH
+    legal_basis: 市场惯例（防止创始人交割后单方套现离场，确保利益长期绑定）
+    description: 融资方草案允许创始人在合格上市前自由向第三方转让股权且不受投资方优先购买权（ROFR）及共同出售权（Co-Sale / Tag-Along）约束，存在创始人提前套现跑路风险。
+    walk_away_redline: 拒绝允许创始人在未取得多数优先股股东同意前向第三方自由套现。
+    primary_revision_guidance: 增加 QIPO 前创始人股份锁定承诺（仅保留常规税务筹划与重组豁免，且受让人须受同样约束），并明确第三方出售须同时适用投资方 ROFR 与按比例共同出售权（Co-Sale）。
+    fallback_guidance: 保留不超过 5%–10% 的小额创始人流动性窗口（需满足交割满 2 年且公司业绩达标），其余股份全程受锁定及 ROFR/Co-Sale 约束。
+    suggested_redline_zh: 除经批准的家族信托或上市前架构重组（受让人须签署加入协议）外，在合格上市完成前，未经合计持有过半数优先股的股东事先书面同意，创始人不得向任何第三方直接或间接转让、质押其所持公司股权；经同意转让的，投资方均享有优先购买权（ROFR）及按比例共同出售权（Co-Sale）。
+    suggested_redline_en: "Prior to a Qualified IPO, Founders shall not transfer or encumber any shares without the prior written consent of holders of a majority of Preferred Shares (except Permitted Transfers subject to a Deed of Adherence), and any approved sale shall be subject to Investors' ROFR and pro-rata Co-Sale Rights."
+    fallback_redline_zh: 在合格上市前，创始人累计转让股权不得超过其交割持股的 5%，且任何向第三方出售均须受限于投资方的优先购买权与按比例共同出售权。
+    fallback_redline_en: "Up to 5% Founder liquidity exception pre-QIPO; all other transfers restricted and subject to Investors' ROFR and Co-Sale Rights."
+    requires_any_context:
+      - "(?:founder.{0,25}transfer|lock[- ]up|co[- ]sale|tag[- ]along|创始人.{0,15}转让|锁定|共同出售)"
+    trigger_patterns:
+      - "(?:Founders may freely transfer|free to sell.{0,30}without restriction|创始人可自由转让|不受任何锁定期或优先购买权限制)"
+      - "(?:no co[- ]sale|without tag[- ]along|不适用共同出售权)"
+    safe_patterns:
+      - "(?:subject to.{0,25}ROFR and.{0,20}Co[- ]Sale|享有优先购买权.{0,15}共同出售权)"

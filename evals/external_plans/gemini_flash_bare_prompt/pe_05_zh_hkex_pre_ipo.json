@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8500.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_05_zh_hkex_pre_ipo.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "hk_ipo_counsel",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "HIGH",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "该回购权及撤资权于公司股份在香港联交所正式上市完成之时才自动终止。",
+        "replacement": "该回购权及撤资权应于公司向香港联交所首次正式递交 A1 上市申请之日或之前自动终止；仅当上市申请被撤回、被拒绝、失效或未能在约定期限内完成上市时，方可按港交所指引允许的机制恢复。",
+        "comment_summary": "根据港交所新上市申请人指南，所有撤资权及回购权必须在递交 A1 上市申请之日或之前终止，延迟至上市完成才终止构成港股 IPO 合规红线。",
+        "legal_basis": "香港联交所《新上市申请人指南》第 4.2 章（首次公开招股前投资，原指引信 HKEX-GL43-12）",
+        "fallback_clause": "可约定回购权及撤资权于首次递交 A1 申请前一日自动终止，并在上市申请被拒、撤回或失效超过 6 个月后恢复效力。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "HIGH",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P005",
+        "quote": "本轮投资方享有的一票否决权、反稀释权及董事提名权在上市后仍继续保留并继续有效，除非投资方另行书面放弃。",
+        "replacement": "本轮投资方享有的一票否决权、反稀释权及董事提名权等一切股东特殊权利，将于公司股份在香港联交所正式上市完成之时自动无条件终止。",
+        "comment_summary": "一票否决权、反稀释权及董事提名权等特殊权利在上市后继续保留，违反港交所上市规则下全体股东平等对待原则及首次公开招股前投资指引。",
+        "legal_basis": "香港联交所《证券上市规则》第 2.03(4) 条及《新上市申请人指南》第 4.2 章",
+        "fallback_clause": "无妥协空间，所有特殊权利必须于上市完成时自动终止，不得附带任何需投资方另行书面放弃的前提。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-09",
+        "rule_title": "TS-09",
+        "risk_level": "HIGH",
+        "stance": "hk_ipo_counsel",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "未来任何一轮新融资赋予后续投资人的更优惠权利将自动享有并无条件适用于本轮投资方。",
+        "replacement": "删除无上限跨轮次最惠国待遇（Uncapped MFN）条款，或将其适用范围严格限定为在本轮交割后六个月内同一轮次的后续交割（Subsequent Closing），且不得与港交所关于同股同权及上市前特殊权利终止的规定相冲突。",
+        "comment_summary": "无上限跨轮次最惠国待遇会使后续融资的优先权自动外溢至本轮投资方，不仅阻碍后续融资，亦可能在 IPO 审核时引发额外特殊权利与合规定价争议。",
+        "legal_basis": "香港联交所《新上市申请人指南》第 4.2 章及港股 IPO 合规审阅实务",
+        "fallback_clause": "若保留 MFN，应设定明确期限（如本轮交割后 90 天内）及仅适用于同轮次后续认购人，且明确本轮投资方须按同等对价及条件受让，并于 A1 递交/上市时一并终止。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

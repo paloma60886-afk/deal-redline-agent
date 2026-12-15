@@ -1,0 +1,107 @@
+{
+  "_benchmark_meta": {
+    "provider": "gemini",
+    "model": "gemini-flash-bare",
+    "latency_ms": 24500.0
+  },
+  "plan": {
+    "contract_path": "evals\\realistic_dataset\\real_01_nvca_series_b_sha_en.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "company",
+    "author": "Bare-LLM (Flash)",
+    "initials": "BL",
+    "generated_at": "2026-12-07T21:50:14Z",
+    "findings": [
+      {
+        "finding_id": "L001",
+        "rule_id": "TS-02",
+        "rule_title": "TS-02",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "and for the avoidance of doubt shall include options, restricted share units, or shares issued under the Company's Equity Incentive Plan.",
+        "replacement": "excluding any Excluded Issuances, which shall include (i) options, restricted share units, or Ordinary Shares issued under the Company's duly approved Equity Incentive Plan, (ii) securities issued upon conversion of Preferred Shares, (iii) securities issued in connection with share splits or dividends, and (iv) securities issued in a Qualified IPO.",
+        "comment_summary": "将员工股权激励计划（ESOP/RSU）项下的常规授出纳入“稀释性发行（Dilutive Issuance）”定义将导致每次团队激励行权或发股均触发反稀释调价，严重损害创始人及现有股东股权比例，必须予以豁免剔除。",
+        "legal_basis": "风险投资及港股 Pre-IPO 市场惯例（NVCA Model SHA / 港股上市前股权激励常规豁免）：员工持股计划、股本拆细及合资格上市发行属于标准反稀释豁免事项（Excluded Issuances），不应触发下轮折价调整。",
+        "fallback_clause": "excluding any options, restricted share units, or Ordinary Shares issued under the Company's Equity Incentive Plan approved by the Board (including at least one Series B Director) up to the reserved ESOP pool cap.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L002",
+        "rule_id": "TS-01",
+        "rule_title": "TS-01",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P018",
+        "quote": "each holder of Series B Preferred Shares shall be entitled to receive an amount equal to one hundred fifty percent (150%) of its Original Issue Price plus declared but unpaid dividends, and shall thereafter share ratably on an as-converted basis in all remaining distributable proceeds alongside Ordinary Shares.",
+        "replacement": "each holder of Series B Preferred Shares shall be entitled to receive, on a non-participating basis, an amount equal to the greater of (a) one hundred percent (100%) of its Original Issue Price plus declared but unpaid dividends, or (b) such amount per share as would have been payable had all Series B Preferred Shares been converted into Ordinary Shares immediately prior to such Liquidation Event.",
+        "comment_summary": "条款同时设置了 150%（1.5 倍）过高清算优先倍数与无上限参与分配（Double-Dipping Participating Preference），在中等估值退出情形下将过度挤压创始人及普通股股东的清算分配空间。",
+        "legal_basis": "风险投资交易惯例（非参与型 1.0x 清算优先权原则）：成长期及 Pre-IPO 轮融资通常采用 1.0x 非参与型清算优先权（或设置封顶回报上限），兼顾投资本金安全与创始人激励。",
+        "fallback_clause": "each holder of Series B Preferred Shares shall be entitled to receive an amount equal to one hundred percent (100%) of its Original Issue Price plus declared but unpaid dividends, and thereafter participate ratably on an as-converted basis only until aggregate distributions reach a cap of two times (2.0x) the Original Issue Price.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L003",
+        "rule_id": "TS-02",
+        "rule_title": "TS-02",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P019",
+        "quote": "the Series B Conversion Price shall be reset to the lowest per-share subscription price paid in such Dilutive Issuance, regardless of the aggregate proceeds raised.",
+        "replacement": "the Series B Conversion Price shall be adjusted on a broad-based weighted-average basis in accordance with the standard formula taking into account the total number of Ordinary Shares outstanding on a fully diluted basis immediately prior to such Dilutive Issuance and the aggregate consideration received by the Company.",
+        "comment_summary": "完全棘轮（Full Ratchet）反稀释条款不论后续低价融资规模大小均将B轮转换价直接重置至最低发行价，即使发行极少量股份也会导致公司和创始人承受不成比例的巨额稀释。",
+        "legal_basis": "开曼群岛公司股权融资标准商业实践（Broad-Based Weighted-Average Anti-Dilution）：按融资体量与稀释比例折算调价，避免因小额降价融资引发惩罚性重定价。",
+        "fallback_clause": "the Series B Conversion Price shall be adjusted on a narrow-based weighted-average basis solely if the Dilutive Issuance raises aggregate gross proceeds exceeding USD 5,000,000.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L004",
+        "rule_id": "TS-03",
+        "rule_title": "TS-03",
+        "risk_level": "CRITICAL",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P022",
+        "quote": "If a Qualified IPO has not closed within thirty-six (36) months following Closing, the Series B Majority may require the Company to repurchase all Series B Preferred Shares at the Original Issue Price plus twelve percent (12%) per annum compounded semi-annually; and to the extent the Company lacks legally available reserves, each Key Holder unconditionally guarantees payment of any deficiency out of all personal and household assets.",
+        "replacement": "If a Qualified IPO has not closed within sixty (60) months following Closing, the Series B Majority may require the Company, solely out of funds legally available therefor in accordance with the Cayman Islands Companies Act, to repurchase the Series B Preferred Shares at the Original Issue Price plus simple interest at six percent (6%) per annum (less any dividends previously paid). For the avoidance of doubt, no Key Holder shall have any personal liability or guarantee obligation with respect to any redemption price, and any recourse against a Key Holder shall be strictly excluded.",
+        "comment_summary": "存在三项严重越界风险：(1) 回购触发期仅 36 个月过短；(2) 年化 12% 每半年复利利率过高；(3) 要求创始人以全部个人及家庭财产对公司可分配储备不足部分承担无条件连带兜底保证，突破有限责任原则。",
+        "legal_basis": "开曼群岛《公司法》（Cayman Islands Companies Act）关于股份回购须以合法可分配资金/资本金支付并满足偿付能力测试之规定，以及股东有限责任与创始人个人财产隔离原则。",
+        "fallback_clause": "If a Qualified IPO has not closed within forty-eight (48) months following Closing, the Company shall redeem the Series B Preferred Shares out of legally available funds at Original Issue Price plus 8% simple interest per annum; any secondary obligation of the Key Holders shall be strictly limited to the proceeds realized from the sale of their equity interests in the Company, excluding all other personal and family assets.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L005",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "CRITICAL",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P028",
+        "quote": "all Investor special rights granted under this Agreement, including all redemption and put options under Section 3.1, shall automatically cease and terminate on the Termination Date (as defined in Section 1.12).",
+        "replacement": "all divestment, redemption and put options granted to the Investors (including under Section 3.1) shall automatically terminate on or immediately prior to the date of the Company's first submission of a formal listing application (Form A1) to HKEX (and may only be reinstated if such listing application is withdrawn, rejected, or lapses), and all other Investor special rights granted under this Agreement shall automatically cease and terminate on the Termination Date (as defined in Section 1.12).",
+        "comment_summary": "本条款将第 3.1 条赎回及回售权设定为于“上市挂牌日（Termination Date）”方才终止，直接违反香港联交所关于上市前投资撤资权/赎回权必须在首次递交上市申请（A1 递表）时或之前终止的监管红线，将实质阻碍公司递表及上市审批。",
+        "legal_basis": "香港联交所《新上市申请人指南》（Guide for New Listing Applicants）第 4.2 章（原 HKEX-GL43-12 指引）：所有赋予首次公开招股前投资者的撤资权（包括赎回/回售权）必须于首次递交上市申请当日或之前终止（仅可在上市申请撤回、被拒或失效时恢复），其他特别权利须于上市时终止。",
+        "fallback_clause": "all redemption and put options under Section 3.1 shall automatically terminate upon the first submission of the Company's listing application to HKEX (subject to restoration solely if the listing application is withdrawn, rejected, or lapses without renewal within six months), while all other Investor special rights shall automatically terminate upon the Listing Date.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L006",
+        "rule_id": "TS-05",
+        "rule_title": "TS-05",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "T01-R03-C02-P01",
+        "quote": "The Company shall not enter into any commercial contract exceeding USD 100,000 or hire any non-executive staff without the prior unanimous consent of every Series B holder.",
+        "replacement": "The Company shall not enter into any material non-ordinary-course commercial contract exceeding USD 5,000,000 (unless included in an approved annual budget) without the approval of the Board (including the affirmative vote of at least one Series B Director). Ordinary-course hiring of non-executive staff and routine commercial contracts within budget shall remain within management authority.",
+        "comment_summary": "将 10 万美元以上商业合同及普通非高管员工招聘纳入保护性条款属于过度干预日常经营，且要求“每位 B 轮投资人一致同意”极易引发小股东否决权挟持与公司治理僵局。",
+        "legal_basis": "公司治理效率与开曼/香港法下董事会经营决策权原则：日常运营与预算内聘用应由管理层及董事会多数决行使，保护性条款应聚焦资本结构变更等重大事项并采用类别多数决而非全票一致同意。",
+        "fallback_clause": "The Company shall not enter into any commercial contract outside the approved annual budget exceeding USD 2,000,000 without the prior written consent of holders representing a majority of the then-outstanding Series B Preferred Shares (acting together as a class).",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 9000.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_04_compliant_spa_decoy.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "buyer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": []
+  }
+}

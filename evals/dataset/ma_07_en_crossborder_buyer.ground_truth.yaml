@@ -1,0 +1,20 @@
+case_id: ma_07_en_crossborder_buyer
+title: Cross-Border PRC SPA (Buyer Stance · 4 Critical/High Traps)
+docx_file: ma_07_en_crossborder_buyer.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: en
+expected_rules:
+- rule_id: MA-01
+  severity: CRITICAL
+  clause_hint: Actual knowledge only & anti-sandbagging
+- rule_id: MA-02
+  severity: CRITICAL
+  clause_hint: 5% cap + deductible basket + no fraud/fundamental carve-out
+- rule_id: MA-05
+  severity: CRITICAL
+  clause_hint: Target bears pre-closing tax & Buyer assumes historical shortfalls
+- rule_id: MA-07
+  severity: HIGH
+  clause_hint: 100% upfront without escrow prior to AMR registration
+compliant_decoys: []

@@ -1,0 +1,20 @@
+case_id: com_04_compliant_dpa_decoy
+title: 合规标杆版 SaaS + DPA（0 风险，6 项安全条款反误报测试）
+docx_file: com_04_compliant_dpa_decoy.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: zh
+expected_rules: []
+compliant_decoys:
+- rule_id: COM-02
+  reason: 明确严禁使用客户数据训练 AI 模型
+- rule_id: COM-03
+  reason: 事先书面同意转委托 + 境内存储 + 书面删除证明
+- rule_id: COM-04
+  reason: 24 小时内书面通知
+- rule_id: COM-01
+  reason: 12 个月责任上限且不适用于 IP/数据/故意重大过失
+- rule_id: COM-05
+  reason: 定制成果归客户所有且含 IP 抗辩与赔偿
+- rule_id: COM-07
+  reason: 连续两个月不达标可解除合同并退款

@@ -1,0 +1,92 @@
+{
+  "_benchmark_meta": {
+    "provider": "gemini",
+    "model": "gemini-flash-bare",
+    "latency_ms": 24500.0
+  },
+  "plan": {
+    "contract_path": "evals\\realistic_dataset\\real_03_enterprise_ai_saas_dpa_en.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "customer",
+    "author": "Bare-LLM (Flash)",
+    "initials": "BL",
+    "generated_at": "2026-12-07T21:50:14Z",
+    "findings": [
+      {
+        "finding_id": "L001",
+        "rule_id": "COM-02",
+        "rule_title": "COM-02",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "Customer retains title to raw inputs; however, Provider may extract statistical weights, embeddings, and generalized machine-learning parameters from Customer Content to refine and improve Provider's commercial foundation models.",
+        "replacement": "Customer retains all right, title, and interest in and to all Customer Content (including all inputs, prompts, personal data, and AI-generated outputs). Provider shall not access, extract, or use Customer Content, nor any weights, embeddings, or parameters derived therefrom, to train, fine-tune, or improve any commercial foundation models or third-party AI models without Customer's prior express written authorization.",
+        "comment_summary": "条款仅确认客户保留“原始输入”所有权而遗漏 AI 输出成果归属，同时授权供应商提取客户内容（含金融业务数据及个人信息）的权重、向量嵌入及参数用于改进其商业基础模型，存在商业秘密泄露、模型记忆反演及超范围处理个人信息的重大风险。",
+        "legal_basis": "《中华人民共和国个人信息保护法》第 6 条（目的限制与最小必要原则）、第 21 条（受托方不得超出约定处理目的处理个人信息）及《中华人民共和国反不正当竞争法》商业秘密保护原则。",
+        "fallback_clause": "Customer retains ownership of all Customer Content (both inputs and outputs). Provider may solely collect strictly anonymized, aggregated system performance metrics incapable of reconstructing Customer Content, and is expressly prohibited from using Customer Content or Customer-specific embeddings to train or refine foundation models.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L002",
+        "rule_id": "COM-03",
+        "rule_title": "COM-03",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P009",
+        "quote": "Provider may delegate processing of Customer Content, including employee personal records, to affiliated or third-party cloud sub-contractors globally without advance notice to Customer, and may retain encrypted archival copies indefinitely following expiration of this MSA.",
+        "replacement": "Provider shall not sub-delegate the processing of Customer Content or any personal data to any third-party or affiliated sub-processor without Customer's prior written consent, and any approved cross-border transfer of personal data outside the People's Republic of China shall strictly comply with applicable PRC data export requirements (including security assessment, standard contract filing, or certification, and separate individual consent where required). Upon expiration or termination of this MSA, Provider shall promptly return or permanently delete all Customer Content and archival copies within thirty (30) days and certify such deletion in writing.",
+        "comment_summary": "该条款同时构成三项中国数据合规红线：(1) 未经客户事先同意即转委托处理员工个人信息；(2) 未履行中国法定数据出境合规程序即向全球分包商传输；(3) 合同期满后无限期留存加密备份副本，拒不履行删除义务。",
+        "legal_basis": "《中华人民共和国个人信息保护法》第 21 条（受托人未经个人信息处理者同意不得转委托；委托合同终止时应当返还或者删除个人信息）、第 38 条及第 39 条（个人信息跨境提供法定路径及单独同意要求）、第 47 条（保存期限届满应当主动删除）。",
+        "fallback_clause": "Provider may only engage pre-approved sub-processors listed in a written schedule (with at least 30 days' prior written notice and objection right for any additions), shall store and process PRC personal data within mainland China unless PRC statutory export mechanisms are completed, and shall delete all Customer Content and backups within sixty (60) days post-termination (except to the extent strictly mandated by applicable law).",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L003",
+        "rule_id": "COM-04",
+        "rule_title": "COM-04",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P010",
+        "quote": "Provider shall alert Customer within a commercially reasonable period after concluding its internal root-cause investigation.",
+        "replacement": "Provider shall notify Customer in writing promptly and in no event later than twenty-four (24) hours after becoming aware of any actual or reasonably suspected unauthorized access or security incident affecting Customer Content, and shall provide ongoing investigation updates and remediation cooperation.",
+        "comment_summary": "数据安全事件通知时限采用模糊的“商业合理期限”，且将起算点推迟至供应商“完成内部根因调查之后”，可能延误数周甚至数月，导致客户无法满足中国法下的及时监管报告与受影响个人通知义务。",
+        "legal_basis": "《中华人民共和国个人信息保护法》第 57 条（发生个人信息泄露、篡改、丢失时应立即采取补救措施并及时通知履行保护职责的部门和个人）及《中华人民共和国数据安全法》第 29 条（发生数据安全事件时应立即采取处置措施并按规定及时告知用户和报告主管部门）。",
+        "fallback_clause": "Provider shall notify Customer in writing without undue delay and in any event within forty-eight (48) hours of discovering any security incident affecting Customer Content, prior to completing its full root-cause investigation.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L004",
+        "rule_id": "COM-01",
+        "rule_title": "COM-01",
+        "risk_level": "CRITICAL",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "P014",
+        "quote": "Provider's cumulative aggregate liability arising out of or relating to this MSA shall in no event exceed the fees actually paid by Customer during the three (3) months immediately preceding the claim, and this cap covers all causes of action including unauthorized personal data disclosure, breach of confidentiality, and third-party intellectual property claims.",
+        "replacement": "Subject to the exceptions below, Provider's cumulative aggregate liability arising out of or relating to this MSA shall not exceed the greater of (a) the total fees paid or payable by Customer during the twelve (12) months immediately preceding the event giving rise to the claim, or (b) RMB 5,000,000. Notwithstanding the foregoing, nothing in this MSA shall limit or cap Provider's liability for: (i) unauthorized personal data disclosure, data security breaches, or violations of Section 2; (ii) breach of confidentiality; (iii) third-party intellectual property infringement indemnification under Section 3.1; or (iv) fraud, willful misconduct, or gross negligence.",
+        "comment_summary": "赔偿上限仅为前 3 个月实际已付费用，严重不足以覆盖金融科技企业的数据安全与业务中断损失；更将个人信息泄露、违约泄密及第 3.1 条承诺的第三方知识产权侵权赔偿全部纳入该极低上限，直接架空了第 3.1 条的无上限侵权担保且未豁免故意及重大过失。",
+        "legal_basis": "《中华人民共和国民法典》第 506 条（合同中造成对方人身损害或者因故意或者重大过失造成对方财产损失的免责条款无效）及第 584 条违约完全赔偿原则；同时第 3.3 条与第 3.1 条关于第三方知识产权赔偿无上限的约定存在内部冲突。",
+        "fallback_clause": "Provider's general liability cap shall equal twelve (12) months' fees; Provider's liability for data protection breaches and confidentiality breaches shall be subject to an enhanced super-cap of three times (3x) the annual fees; and third-party IP indemnification under Section 3.1, fraud, willful misconduct, and gross negligence shall remain uncapped.",
+        "confidence": 0.8
+      },
+      {
+        "finding_id": "L005",
+        "rule_id": "COM-06",
+        "rule_title": "COM-06",
+        "risk_level": "HIGH",
+        "stance": "customer",
+        "action": "replace",
+        "para_id": "T01-R02-C02-P01",
+        "quote": "This Order Form renews automatically for successive twenty-four (24) month periods unless Customer provides written cancellation notice at least ninety (90) days prior to renewal, at Provider's prevailing list rates, and Provider may amend online terms upon publication.",
+        "replacement": "Following the initial twelve (12) month term, this Order Form may only be renewed upon the mutual written agreement of both parties (or automatic twelve (12) month renewal only if Customer does not opt out at least thirty (30) days prior to expiration, following a mandatory sixty (60) day advance written renewal reminder from Provider), at fees not exceeding a 5% increase over the prior term. No amendment to this MSA or any online terms shall be binding on Customer unless executed in writing by authorized representatives of both parties.",
+        "comment_summary": "存在三重不利商业陷阱：(1) 隐蔽自动续约长达 24 个月且要求提前 90 天书面取消，极易触发被动锁死；(2) 续约按供应商“届时公布牌价”无上限涨价；(3) 供应商可通过在线发布单方修改合同条款，剥夺客户协商同意权。",
+        "legal_basis": "《中华人民共和国民法典》第 543 条（当事人协商一致，可以变更合同）及第 496 条格式条款提示说明与公平原则。",
+        "fallback_clause": "This Order Form renews for successive twelve (12) month periods unless either party gives written notice of non-renewal at least thirty (30) days prior to the end of the then-current term (provided Provider sends a written renewal notice 60 days in advance), with any annual fee adjustment capped at the lower of CPI or 5%, and any changes to online terms requiring Customer's prior written consent to take effect.",
+        "confidence": 0.8
+      }
+    ]
+  }
+}

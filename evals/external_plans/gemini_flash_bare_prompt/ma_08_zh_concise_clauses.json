@@ -1,0 +1,47 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_08_zh_concise_clauses.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "seller",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "MA-09",
+        "rule_title": "MA-09",
+        "risk_level": "CRITICAL",
+        "stance": "seller",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "卖方陈述永久有效且承担无限连带赔偿。",
+        "replacement": "卖方一般陈述与保证自交割日起18个月内有效（基本陈述与保证及税务陈述与保证在交割后36个月或法定追诉期内有效）；除欺诈外，卖方累计赔偿责任以卖方实际取得的交易对价净额为上限。",
+        "comment_summary": "卖方陈述永久有效且承担无限连带赔偿，缺乏生存期限制与赔偿上限保护，使卖方长期处于不可控赔偿风险中。",
+        "legal_basis": "《中华人民共和国民法典》第584条及股权转让卖方责任限制惯例",
+        "fallback_clause": "一般陈述生存期为24个月，总赔偿责任不超过实际取得转让价款的100%（其中一般违约不超过20%-30%）。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "MA-10",
+        "rule_title": "MA-10",
+        "risk_level": "HIGH",
+        "stance": "seller",
+        "action": "replace",
+        "para_id": "P005",
+        "quote": "交割条件以买方取得外部融资贷款为前提。",
+        "replacement": "买方履行交割义务不以买方取得外部融资贷款为前提条件；买方应保证在满足本协议约定的交割先决条件时具备足额自有或已锁定资金按期完成价款支付。",
+        "comment_summary": "将买方外部融资作为交割前提，将融资失败风险转嫁给卖方，严重削弱协议的履约确定性。",
+        "legal_basis": "《中华人民共和国民法典》第509条及并购交割确定性原则",
+        "fallback_clause": "删除融资先决条件；若买方确需融资安排，应约定若因融资未到位导致逾期交割或解约，买方须承担相当于交易对价5%-10%的违约金或反向分手费。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

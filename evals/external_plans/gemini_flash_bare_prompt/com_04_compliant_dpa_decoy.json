@@ -1,0 +1,16 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8333.33
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\com_04_compliant_dpa_decoy.docx",
+    "playbook_id": "commercial_saas_dpa",
+    "stance": "customer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": []
+  }
+}

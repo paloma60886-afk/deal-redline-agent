@@ -1,0 +1,19 @@
+case_id: pe_06_exit_drag_exclusivity
+title: Series C Exit, Drag-Along & Exclusivity Review (Company Stance)
+docx_file: pe_06_exit_drag_exclusivity.docx
+playbook_id: pe_vc_ts_sha
+stance: company
+language: bilingual
+expected_rules:
+- rule_id: TS-06
+  severity: HIGH
+  clause_hint: 25% single Investor force drag-along at any price regardless of valuation
+- rule_id: TS-10
+  severity: MEDIUM
+  clause_hint: 120-day exclusivity & uncapped fees regardless of closing
+- rule_id: TS-07
+  severity: HIGH
+  clause_hint: 5-year non-compete without compensation
+compliant_decoys:
+- rule_id: TS-08
+  reason: Permitted transfer to family trust / wholly-owned entity carved out

@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 8500.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_06_exit_drag_exclusivity.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "company",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-06",
+        "rule_title": "TS-06",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "Any single Investor holding at least 25% of Preferred Shares may at any time compel and force all Founders and Ordinary Shareholders to sell the Company at any price regardless of valuation.",
+        "replacement": "Upon the written approval of the Board, Founders holding a majority of Ordinary Shares, and Investors holding at least two-thirds (2/3) of Preferred Shares, after a specified lock-up period (e.g., 4 years post-Closing) and at a valuation no less than a pre-agreed minimum threshold (e.g., 2x Series A post-money valuation), the Drag-Along Right may be exercised.",
+        "comment_summary": "Allowing a single investor holding just 25% of Preferred Shares to force a sale of the Company at any time and at any price exposes the Company and Founders to fire-sale expropriation.",
+        "legal_basis": "PRC Company Law shareholder protection principles and NVCA Drag-Along market standards",
+        "fallback_clause": "Require at least supermajority Preferred consent plus Founder majority consent (or a minimum valuation floor ensuring a 2x return) and a minimum 3-to-4-year standstill period before drag-along activation.",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-10",
+        "rule_title": "TS-10",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "The Company grants the Investor a 120-day exclusivity period (no-shop). Regardless of whether Closing occurs, the Company shall reimburse all uncapped legal and due diligence costs of the Investor.",
+        "replacement": "The Company grants the Investor a 45-day exclusivity period. Solely upon Closing, the Company shall reimburse the Investor's reasonable, documented third-party legal and due diligence fees up to an aggregate cap of RMB 300,000.",
+        "comment_summary": "A 120-day no-shop locks the Company out of alternative financing for four months, and uncapped fee reimbursement even if the Investor walks away shifts all deal-break risk onto the Company.",
+        "legal_basis": "PRC Civil Code principle of fairness and standard venture capital term sheet practice",
+        "fallback_clause": "Exclusivity up to 60 days subject to Investor diligence milestones; fee reimbursement capped at RMB 300,000-400,000 payable solely upon Closing (or only if the Company breaches exclusivity in bad faith).",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-07",
+        "rule_title": "TS-07",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "Founders shall remain bound by a non-compete covenant for five years post-departure without compensation from the Company.",
+        "replacement": "Founders shall remain bound by a post-departure non-compete covenant for no more than two (2) years, conditioned upon the Company paying statutory monthly non-compete compensation during the restricted period.",
+        "comment_summary": "A 5-year post-departure non-compete without compensation violates mandatory statutory limits under PRC labor law and is unduly oppressive to Founders.",
+        "legal_basis": "PRC Labor Contract Law Articles 23 and 24 (maximum 2-year post-termination non-compete with mandatory economic compensation)",
+        "fallback_clause": "Limit post-departure non-compete to 2 years (or 1 year if waived by the Company), with monthly compensation set at no less than 30% of the Founder's average monthly salary prior to departure.",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

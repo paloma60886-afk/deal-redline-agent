@@ -1,0 +1,11 @@
+{
+  "name": "deal-redline-agent",
+  "displayName": "交易合同智能 Redline 与原生 Word 修订",
+  "version": "0.3.0",
+  "description": "Playbook 驱动的双语交易合同审阅与原生 Word OOXML 手术刀修订引擎（支持 PE/VC TS & SHA、港股 Pre-IPO 特殊权利合规、SaaS/PIPL DPA 与境内并购 SPA）：生成 ReviewPlan 校验并落盘可接受/拒绝的 Word Track Changes 与批注。",
+  "suggestedPrompts": [
+    "帮我审阅这份英文/中文 Term Sheet 或 SHA（代表公司/港股上市律师立场），只出手术刀式修订并生成 Word 修订稿",
+    "用商业 SaaS/DPA 手册（客户立场）检查这份供应商协议的数据训练与 PIPL 转委托陷阱，先给我风险清单",
+    "我有一份自己改好的 ReviewPlan JSON，帮我校验 OOXML 锚点并生成带批注的 Word 修订稿"
+  ]
+}

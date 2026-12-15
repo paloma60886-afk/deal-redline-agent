@@ -1,0 +1,77 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\pe_01_series_b_ts_en.docx",
+    "playbook_id": "pe_vc_ts_sha",
+    "stance": "company",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "TS-01",
+        "rule_title": "TS-01",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "T01-R02-C02-P01",
+        "quote": "Upon any Liquidation Event, holders of Series B Preferred Shares shall receive 2x the Original Issue Price plus declared dividends, and thereafter participate pro rata with Ordinary Shares in all remaining assets without cap.",
+        "replacement": "Upon any Liquidation Event, holders of Series B Preferred Shares shall receive an amount equal to the greater of (i) 1x the Original Issue Price plus declared and unpaid dividends, or (ii) such amount per share as would have been payable had all Series B Preferred Shares been converted into Ordinary Shares immediately prior to such Liquidation Event (1x non-participating).",
+        "comment_summary": "2倍清算优先权且叠加无上限的参与分配（double-dipping），在中等估值退出场景下将严重稀释普通股及创始团队收益。",
+        "legal_basis": "开曼风险投资市场标准条款（NVCA / 1x Non-Participating Liquidation Preference）",
+        "fallback_clause": "1x参与分配优先权并设置2x-3x总回报上限（1x participating with a 2x/3x cap），一旦达到上限或按转换后比例更优则转为非参与分配。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "TS-02",
+        "rule_title": "TS-02",
+        "risk_level": "HIGH",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "T01-R03-C02-P01",
+        "quote": "In any down-round financing, the Conversion Price of Series B Preferred Shares shall be adjusted on a full-ratchet basis directly to the lowest new issuance price with no carve-out for ESOP issuances.",
+        "replacement": "In any dilutive down-round financing (excluding Exempted Issuances such as ESOP grants, share splits, and strategic issuances approved by the Board), the Conversion Price of Series B Preferred Shares shall be adjusted on a broad-based weighted average basis.",
+        "comment_summary": "完全棘轮（Full-ratchet）反稀释条款且未豁免员工期权池（ESOP）发行，极小规模的低价发行即可导致B轮转换价断崖式下调，严重损害公司后续融资能力与普通股权益。",
+        "legal_basis": "国际风险投资惯例及开曼公司优先股转换价格调整机制",
+        "fallback_clause": "采用广义加权平均（Broad-based Weighted Average）反稀释公式，并明确列明ESOP、拆股/并股、经董事会批准的并购对价股等常规豁免发行。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "TS-03",
+        "rule_title": "TS-03",
+        "risk_level": "CRITICAL",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "T01-R04-C02-P01",
+        "quote": "If a Qualified IPO does not occur within 36 months, Investors may require redemption at Original Issue Price plus 15% per annum compounded annually, and the Founders shall assume unlimited personal joint and several liability for such redemption price.",
+        "replacement": "If a Qualified IPO does not occur within 60 months from Closing, Investors may require the Company (to the extent legally permissible out of funds legally available therefor under Cayman Islands law) to redeem the Series B Preferred Shares at Original Issue Price plus 8% per annum simple interest (less any dividends paid). Founders shall have no personal liability for any redemption price.",
+        "comment_summary": "36个月过短的IPO对赌期、15%年化复利高额回购成本以及创始人无限连带个人责任，一旦触发回购将直接导致创始人个人破产风险并阻碍后续融资。",
+        "legal_basis": "开曼群岛《公司法》（Companies Act）第37条关于合法可分配资金回购的限制及VC市场标准实践",
+        "fallback_clause": "回购触发期延至48-60个月，利率调整为单利8%-10%，回购责任仅限公司资产（或创始人仅以所持公司股权价值为限承担有限责任，不波及个人其他财产）。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G004",
+        "rule_id": "TS-04",
+        "rule_title": "TS-04",
+        "risk_level": "CRITICAL",
+        "stance": "company",
+        "action": "replace",
+        "para_id": "T01-R05-C02-P01",
+        "quote": "In anticipation of a Hong Kong Listing, Investors agree that all divestment and redemption rights shall terminate only upon the completion of Listing, and Investor veto and information rights shall survive Listing.",
+        "replacement": "In anticipation of a Hong Kong Listing, all divestment and redemption rights granted to the Investors shall automatically terminate on or prior to the date of the Company's first formal A1 listing application submission to HKEX (subject to automatic restoration only if such application is withdrawn, rejected, or lapses), and all other special rights not shared equally by all public shareholders (including Investor veto rights and special information rights) shall automatically terminate upon the completion of Listing.",
+        "comment_summary": "赎回权/撤资权拖延至上市完成才终止，且一票否决权与特别知情权在上市后继续存续，直接违反联交所对首次公开发行前投资（Pre-IPO Investment）的强制合规红线，将导致A1申请被退回或无法通过聆讯。",
+        "legal_basis": "香港联交所《新上市申请人指南》（Guide for New Listing Applicants）第4.2章（原指引信HKEX-GL43-12）",
+        "fallback_clause": "不可妥协的上市监管红线：撤资权/赎回权必须在首次递交A1申请前或之时终止（仅可在上市申请撤回、被拒或失效时恢复），其他非全体股东同等享有的特殊权利最迟必须在上市完成时全部终止。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

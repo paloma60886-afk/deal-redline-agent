@@ -1,0 +1,17 @@
+case_id: com_06_zh_pipl_dpa_focus
+title: 中文 HR SaaS 个人信息委托处理协议（PIPL 专项）
+docx_file: com_06_zh_pipl_dpa_focus.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: zh
+expected_rules:
+- rule_id: COM-03
+  severity: CRITICAL
+  clause_hint: 自行转委托 + 海外存储 + 永久保留
+- rule_id: COM-04
+  severity: HIGH
+  clause_hint: 发现泄露后 7 个工作日才通知（远超 24–72 小时）
+- rule_id: COM-01
+  severity: CRITICAL
+  clause_hint: 最高不超过已付费用 10% 且无例外
+compliant_decoys: []

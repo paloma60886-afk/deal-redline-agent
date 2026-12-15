@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deal Redline Agent — 本地合同智能审阅与 Word 修订演示台</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --surface: #131c31; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8;
+    --good: #10b981; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+  .header h1 { margin: 0; font-size: 22px; }
+  .header p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 20px; align-items: end;
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  select, input[type="file"] {
+    width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  button {
+    border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #082032; }
+  .btn-good { background: var(--good); color: #042419; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 15px; }
+  .para-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; margin-bottom: 8px; font-size: 13px;
+  }
+  .para-hit { border-color: var(--warn); }
+  .finding {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; margin-bottom: 10px; font-size: 13px;
+  }
+  .del { background: rgba(239,68,68,0.2); color: #fca5a5; text-decoration: line-through; padding: 2px 4px; border-radius: 4px; }
+  .ins { background: rgba(16,185,129,0.2); color: #6ee7b7; padding: 2px 4px; border-radius: 4px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .b-CRITICAL { background: rgba(239,68,68,0.24); color: #fecaca; }
+  .b-HIGH { background: rgba(245,158,11,0.24); color: #fde68a; }
+  .b-MEDIUM { background: rgba(56,189,248,0.24); color: #bae6fd; }
+  .status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Deal Redline Agent · 手术刀式合同 Redline &amp; 原生 Word 修订工作台</h1>
+    <p>支持导入 Agent/LLM 审阅方案 (ReviewPlan JSON)、直连真实大模型 API 审阅或离线正则初筛 → 逐条编辑退让方案 → 一键导出通过 OOXML 读回校验的原生 Word Track Changes</p>
+  </div>
+
+  <div class="controls">
+    <div>
+      <label>1. 选择示范合同（或上传本地 .docx）</label>
+      <select id="demo-select" onchange="onDemoChange()"></select>
+    </div>
+    <div>
+      <label>上传本地 .docx 文件（覆盖示范选择）</label>
+      <input type="file" id="file-input" accept=".docx" onchange="onFilePicked()" />
+    </div>
+    <div>
+      <label>2. 审查手册 Playbook</label>
+      <select id="pb-select" onchange="onPlaybookChange()"></select>
+    </div>
+    <div>
+      <label>3. 代表立场 Stance</label>
+      <select id="stance-select"></select>
+    </div>
+    <div>
+      <label>4. 审阅模式 Review Mode</label>
+      <select id="mode-select" onchange="onModeChange()">
+        <option value="import_plan">导入 Agent / LLM ReviewPlan JSON（推荐）</option>
+        <option value="llm">在线真实 LLM API 审阅</option>
+        <option value="prescreen">离线正则初筛（仅作线索预览）</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="runReview()">执行审阅 / 加载方案</button>
+      <button class="btn-good" id="dl-btn" onclick="downloadRedlined()" disabled>导出原生修订 .docx</button>
+      <button class="btn-primary" id="md-btn" onclick="downloadRiskMatrix()" disabled style="background:#818cf8;color:#0b1120;">导出 Risk Matrix (.md)</button>
+    </div>
+  </div>
+  <div id="plan-import-box" class="card" style="margin-bottom:14px;">
+    <label>导入 Agent / 外部 LLM 生成的 ReviewPlan JSON（或选择本地 .json 文件）</label>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <input type="file" id="plan-file-input" accept=".json" onchange="onPlanFilePicked()" style="max-width:340px;" />
+      <span style="font-size:12px;color:var(--muted);">提示：在 Antigravity 中对合同运行 <code>deal-redline review --mode packet</code> 后让 Agent 输出 JSON 粘贴到此处</span>
+    </div>
+    <textarea id="plan-json-input" rows="4" placeholder='{"findings": [...]} 或完整 ReviewPlan JSON' style="width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-family:monospace;font-size:12px;"></textarea>
+  </div>
+  <div id="llm-config-box" class="card" style="margin-bottom:14px;display:none;">
+    <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+      <div><label>Provider</label><select id="llm-provider"><option value="openai">OpenAI Compatible</option><option value="gemini">Gemini REST</option></select></div>
+      <div><label>Model</label><input id="llm-model" value="gpt-4o-mini" style="width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:13px;" /></div>
+      <div><label>Base URL (可选)</label><input id="llm-base-url" placeholder="https://api.openai.com/v1" style="width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:13px;" /></div>
+      <div><label>API Key (仅本次请求使用，不落盘)</label><input id="llm-api-key" type="password" placeholder="sk-... / AIza..." style="width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:13px;" /></div>
+    </div>
+  </div>
+  <div class="status" id="status-bar">就绪，请选择合同与审阅模式。</div>
+
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card">
+      <h2>合同结构与条款原文 (<span id="para-count">0</span> 段)</h2>
+      <div id="doc-pane"></div>
+    </div>
+    <div class="card">
+      <h2>Playbook 风险提示与 Redline 修订方案 (<span id="finding-count">0</span> 处)</h2>
+      <div id="findings-pane"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let PLAYBOOKS = [];
+let DEMOS = [];
+let UPLOADED = null;
+let LAST_PLAN = null;
+let FINDING_STATE = [];
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[ch]));
+}
+
+async function init() {
+  const [pbRes, dmRes] = await Promise.all([fetch("/api/playbooks"), fetch("/api/demos")]);
+  PLAYBOOKS = (await pbRes.json()).playbooks || [];
+  DEMOS = (await dmRes.json()).demos || [];
+
+  const pbSel = document.getElementById("pb-select");
+  PLAYBOOKS.forEach(p => {
+    const o = document.createElement("option");
+    o.value = p.playbook_id;
+    o.textContent = `${p.playbook_id} — ${p.name}`;
+    pbSel.appendChild(o);
+  });
+
+  const dmSel = document.getElementById("demo-select");
+  if (DEMOS.length === 0) {
+    const o = document.createElement("option"); o.value = ""; o.textContent = "（请先上传 .docx）"; dmSel.appendChild(o);
+  } else {
+    DEMOS.forEach(d => {
+      const o = document.createElement("option");
+      o.value = d.demo_id;
+      o.textContent = `${d.demo_id} (${d.stance})`;
+      dmSel.appendChild(o);
+    });
+  }
+  onPlaybookChange();
+  if (DEMOS.length > 0) onDemoChange();
+  onModeChange();
+}
+
+function onModeChange() {
+  const mode = document.getElementById("mode-select").value;
+  document.getElementById("plan-import-box").style.display = mode === "import_plan" ? "block" : "none";
+  document.getElementById("llm-config-box").style.display = mode === "llm" ? "block" : "none";
+}
+
+async function onPlanFilePicked() {
+  const file = document.getElementById("plan-file-input").files[0];
+  if (!file) return;
+  document.getElementById("plan-json-input").value = await file.text();
+}
+
+function onPlaybookChange() {
+  const pid = document.getElementById("pb-select").value;
+  const pb = PLAYBOOKS.find(p => p.playbook_id === pid);
+  const stSel = document.getElementById("stance-select");
+  stSel.innerHTML = "";
+  (pb ? pb.supported_stances : []).forEach(s => {
+    const o = document.createElement("option"); o.value = s; o.textContent = s; stSel.appendChild(o);
+  });
+}
+
+function onDemoChange() {
+  UPLOADED = null;
+  document.getElementById("file-input").value = "";
+  const did = document.getElementById("demo-select").value;
+  const d = DEMOS.find(x => x.demo_id === did);
+  if (d) {
+    document.getElementById("pb-select").value = d.playbook_id;
+    onPlaybookChange();
+    document.getElementById("stance-select").value = d.stance;
+  }
+}
+
+async function onFilePicked() {
+  const file = document.getElementById("file-input").files[0];
+  if (!file) { UPLOADED = null; return; }
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const chunks = [];
+  const chunkSize = 8192;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    chunks.push(String.fromCharCode(...bytes.subarray(i, i + chunkSize)));
+  }
+  UPLOADED = { filename: file.name, docx_b64: btoa(chunks.join("")) };
+  document.getElementById("status-bar").textContent = `已加载本地文件: ${file.name}`;
+}
+
+function buildPayload() {
+  const payload = {
+    playbook_id: document.getElementById("pb-select").value,
+    stance: document.getElementById("stance-select").value
+  };
+  if (UPLOADED) {
+    payload.filename = UPLOADED.filename;
+    payload.docx_b64 = UPLOADED.docx_b64;
+  } else {
+    payload.demo_id = document.getElementById("demo-select").value;
+  }
+  return payload;
+}
+
+let SURGICAL_METRICS = null;
+
+async function runReview() {
+  const mode = document.getElementById("mode-select").value;
+  const payload = buildPayload();
+  let endpoint = "/api/review";
+
+  if (mode === "import_plan") {
+    const raw = document.getElementById("plan-json-input").value.trim();
+    if (!raw) {
+      document.getElementById("status-bar").textContent = "请先粘贴或选择 ReviewPlan JSON（或切换为在线 LLM / 离线正则初筛模式）。";
+      return;
+    }
+    try {
+      payload.plan = JSON.parse(raw);
+    } catch (e) {
+      document.getElementById("status-bar").textContent = "ReviewPlan JSON 解析失败: " + e.message;
+      return;
+    }
+    endpoint = "/api/validate-plan";
+    document.getElementById("status-bar").textContent = "正在校验 ReviewPlan 锚点与手术刀修订范围...";
+  } else if (mode === "llm") {
+    payload.mode = "llm";
+    payload.llm = {
+      provider: document.getElementById("llm-provider").value,
+      model: document.getElementById("llm-model").value,
+      base_url: document.getElementById("llm-base-url").value,
+      api_key: document.getElementById("llm-api-key").value
+    };
+    document.getElementById("status-bar").textContent = "正在调用大模型执行语义审阅与手术刀修订...";
+  } else {
+    payload.mode = "prescreen";
+    document.getElementById("status-bar").textContent = "正在运行离线正则初筛（仅作线索参考）...";
+  }
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    document.getElementById("status-bar").textContent = "错误: " + (data.error || res.statusText);
+    return;
+  }
+  LAST_PLAN = data.plan;
+  SURGICAL_METRICS = data.surgical_metrics || null;
+  FINDING_STATE = (data.plan.findings || []).map(f => ({
+    included: true,
+    useFallback: false,
+    primaryReplacement: f.replacement
+  }));
+  document.getElementById("dl-btn").disabled = false;
+  document.getElementById("md-btn").disabled = false;
+  const hitPids = new Set((data.plan.findings || []).map(f => f.para_id));
+  document.getElementById("para-count").textContent = data.structure.paragraph_count;
+  document.getElementById("finding-count").textContent = data.plan.findings.length;
+
+  document.getElementById("doc-pane").innerHTML = data.structure.paragraphs.map(p => `
+    <div class="para-item ${hitPids.has(p.para_id) ? "para-hit" : ""}">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${esc(p.para_id)} · ${esc(p.location)} ${p.heading_context ? "· " + esc(p.heading_context) : ""}</div>
+      <div>${esc(p.text)}</div>
+    </div>
+  `).join("");
+
+  renderFindings();
+
+  const sRate = SURGICAL_METRICS ? `${(SURGICAL_METRICS.surgical_edit_rate * 100).toFixed(1)}%` : "N/A";
+  const prefix = mode === "prescreen" ? "[离线正则初筛线索] " : "";
+  document.getElementById("status-bar").textContent =
+    `${prefix}完成加载: ${data.filename} (${data.plan.findings.length} 处意见 · 手术刀局部修订率 ${sRate})。`;
+}
+
+function renderFindings() {
+  const findings = (LAST_PLAN && LAST_PLAN.findings) ? LAST_PLAN.findings : [];
+  const perF = (SURGICAL_METRICS && SURGICAL_METRICS.per_finding) ? SURGICAL_METRICS.per_finding : {};
+  document.getElementById("findings-pane").innerHTML = findings.map((f, idx) => {
+    const st = FINDING_STATE[idx] || { included: true, useFallback: false, primaryReplacement: f.replacement };
+    const activeRep = st.useFallback ? (f.fallback_clause || st.primaryReplacement) : st.primaryReplacement;
+    const hasFallback = Boolean(f.fallback_clause && f.fallback_clause.trim());
+    const sm = perF[f.finding_id];
+    const surgBadge = sm ? (sm.is_surgical ? `<span class="badge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">手术刀局部修订</span>` : `<span class="badge" style="background:rgba(245,158,11,0.2);color:#fde68a;">整段覆盖 (${(sm.coverage*100).toFixed(0)}%)</span>`) : "";
+    return `
+    <div class="finding" style="${st.included ? "" : "opacity:0.45;"}">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;align-items:center;flex-wrap:wrap;">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--text);font-size:13px;cursor:pointer;">
+          <input type="checkbox" ${st.included ? "checked" : ""} onchange="toggleFinding(${idx}, this.checked)" />
+          <strong>${esc(f.finding_id)} · ${esc(f.rule_id)} ${esc(f.rule_title)}</strong>
+        </label>
+        <div style="display:flex;gap:6px;align-items:center;">
+          ${surgBadge}
+          ${hasFallback ? `<button type="button" onclick="toggleFallback(${idx})" style="padding:3px 8px;font-size:11px;background:#334155;color:#e2e8f0;">${st.useFallback ? "已切 Fallback · 切回主方案" : "切换退让底线 Fallback"}</button>` : ""}
+          <span class="badge b-${esc(f.risk_level)}">${esc(f.risk_level)}</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Para: ${esc(f.para_id)} · 依据: ${esc(f.legal_basis)}</div>
+      <div class="del">${esc(f.quote)}</div>
+      ${f.action !== "comment_only" ? `<textarea rows="2" onchange="updateReplacement(${idx}, this.value)" style="width:100%;margin-top:6px;background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35);border-radius:6px;padding:6px;font-size:12px;">${esc(activeRep || "")}</textarea>` : ""}
+      <div style="margin-top:6px;font-size:12px;color:#cbd5e1;"><strong>Fallback:</strong> ${esc(f.fallback_clause)}</div>
+    </div>`;
+  }).join("") || "<p style='color:var(--good)'>未发现触发该立场红线的风险条款。</p>";
+}
+
+function updateReplacement(idx, val) {
+  const st = FINDING_STATE[idx];
+  if (!st) return;
+  if (st.useFallback && LAST_PLAN && LAST_PLAN.findings[idx]) {
+    LAST_PLAN.findings[idx].fallback_clause = val;
+  } else {
+    st.primaryReplacement = val;
+  }
+}
+
+function toggleFinding(idx, checked) {
+  if (FINDING_STATE[idx]) FINDING_STATE[idx].included = checked;
+  renderFindings();
+}
+
+function toggleFallback(idx) {
+  const st = FINDING_STATE[idx];
+  if (!st) return;
+  st.useFallback = !st.useFallback;
+  renderFindings();
+}
+
+function buildCustomizedPlan() {
+  if (!LAST_PLAN) return null;
+  const selected = [];
+  (LAST_PLAN.findings || []).forEach((f, idx) => {
+    const st = FINDING_STATE[idx] || { included: true, useFallback: false, primaryReplacement: f.replacement };
+    if (!st.included) return;
+    const copy = Object.assign({}, f);
+    if (st.useFallback && f.fallback_clause) {
+      copy.replacement = f.fallback_clause;
+    } else {
+      copy.replacement = st.primaryReplacement;
+    }
+    selected.push(copy);
+  });
+  return Object.assign({}, LAST_PLAN, { findings: selected });
+}
+
+async function downloadRedlined() {
+  document.getElementById("status-bar").textContent = "正在生成并读回校验原生 Word Track Changes .docx ...";
+  const payload = buildPayload();
+  const customPlan = buildCustomizedPlan();
+  if (customPlan) payload.plan = customPlan;
+  const res = await fetch("/api/redline-docx", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    document.getElementById("status-bar").textContent = "导出失败: " + (err.error || res.statusText);
+    return;
+  }
+  const passed = res.headers.get("X-Verification-Passed");
+  const dels = res.headers.get("X-Verified-Deletions");
+  const ins = res.headers.get("X-Verified-Insertions");
+  const cmts = res.headers.get("X-Verified-Comments");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (UPLOADED ? UPLOADED.filename.replace(/\.docx$/i, "") : document.getElementById("demo-select").value) + "-Redlined.docx";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  document.getElementById("status-bar").textContent =
+    `导出成功并已通过 OOXML 读回校验 (passed=${passed}, deletions=${dels}, insertions=${ins}, comments=${cmts})。`;
+}
+
+async function downloadRiskMatrix() {
+  document.getElementById("status-bar").textContent = "正在生成 Risk Matrix 风险谈判清单 (.md) ...";
+  const payload = buildPayload();
+  const customPlan = buildCustomizedPlan();
+  if (customPlan) payload.plan = customPlan;
+  const res = await fetch("/api/risk-matrix", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    document.getElementById("status-bar").textContent = "导出失败: " + (err.error || res.statusText);
+    return;
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (UPLOADED ? UPLOADED.filename.replace(/\.docx$/i, "") : document.getElementById("demo-select").value) + "-Risk-Matrix.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  document.getElementById("status-bar").textContent = "已导出 Risk Matrix (.md)。";
+}
+
+init();
+</script>
+</body>
+</html>

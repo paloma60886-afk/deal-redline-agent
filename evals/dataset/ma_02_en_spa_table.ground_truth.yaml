@@ -1,0 +1,19 @@
+case_id: ma_02_en_spa_table
+title: English PRC SPA Summary Table (Buyer Stance · 3 Traps + 1 Decoy)
+docx_file: ma_02_en_spa_table.docx
+playbook_id: cn_ma_spa
+stance: buyer
+language: en
+expected_rules:
+- rule_id: MA-03
+  severity: HIGH
+  clause_hint: Unconditional obligation to close without SAMR/MAC condition
+- rule_id: MA-04
+  severity: HIGH
+  clause_hint: Seller free to declare dividends & extract cash during interim
+- rule_id: MA-06
+  severity: HIGH
+  clause_hint: No post-closing non-compete or non-solicitation
+compliant_decoys:
+- rule_id: MA-01
+  reason: Pro-sandbagging with due inquiry already included

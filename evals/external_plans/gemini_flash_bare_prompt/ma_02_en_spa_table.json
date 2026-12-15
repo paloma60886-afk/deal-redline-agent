@@ -1,0 +1,62 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 9000.0
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_02_en_spa_table.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "buyer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "MA-03",
+        "rule_title": "MA-03",
+        "risk_level": "HIGH",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "T01-R02-C02-P01",
+        "quote": "Buyer shall have an unconditional obligation to close without any antitrust, SAMR, or MAC condition, with the sole condition being payment.",
+        "replacement": "Buyer's obligation to consummate the Closing shall be conditioned upon: (i) receipt of all required regulatory and antitrust approvals, including merger control clearance from SAMR (if applicable) and completion of AMR equity transfer registration filings; (ii) the absence of any Material Adverse Change (MAC) affecting the Target Company between signing and Closing; (iii) Seller's representations and warranties remaining true and accurate in all material respects as of Closing; and (iv) Seller's performance of all pre-Closing covenants in all material respects.",
+        "comment_summary": "取消反垄断（SAMR）审查批准及重大不利变化（MAC）等核心交割先决条件，迫使买方在未获监管批准或标的公司发生重大恶化时仍须无条件交割付款，将触发重大违法抢跑（Gun-Jumping）及商业减值风险。",
+        "legal_basis": "《中华人民共和国反垄断法》关于经营者集中申报及未获批准不得实施集中的强制性规定，以及《中华人民共和国民法典》第158条（附生效/成就条件）与第533条（情势变更原则）。",
+        "fallback_clause": "反垄断（SAMR）等法定前置监管审批属于不可豁免的合规底线，必须列为交割先决条件；MAC 条款可协商明确量化财务跌幅阈值（例如营收或净资产下降超过 20%）并排除行业普遍性系统风险。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "MA-04",
+        "rule_title": "MA-04",
+        "risk_level": "HIGH",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "T01-R03-C02-P01",
+        "quote": "Between signing and Closing, Seller is free to declare dividends and extract cash with no restrictions during the interim period.",
+        "replacement": "Between signing and Closing (the Interim Period), Seller shall procure that the Target Company conducts its business strictly in the ordinary course consistent with past practice and complies with strict No-Leakage covenants. Without Buyer's prior written consent, neither Seller nor the Target Company shall declare or pay any dividends, distribute cash or assets, make related-party loans, waive material claims, or incur abnormal management fees or bonuses.",
+        "comment_summary": "允许卖方在签约至交割的过渡期内自由分红和提取现金且无任何约束，导致交易定价基准日至交割日期间标的公司净资产和现金流被恶意掏空（Interim Leakage）。",
+        "legal_basis": "《中华人民共和国民法典》第509条（诚信履行原则）及并购交易过渡期资产保全与价值锁箱（Locked-Box / No-Leakage）惯例。",
+        "fallback_clause": "严格禁止过渡期一切未经批准的分红、关联方资金拆借或现金提取；如卖方要求提取签约前已宣派的特定股息，必须在交易对价中作等额扣减（Dollar-for-Dollar Reduction），并对所有过渡期价值漏出设定 100% 返还机制。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "MA-06",
+        "rule_title": "MA-06",
+        "risk_level": "HIGH",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "T01-R04-C02-P01",
+        "quote": "Seller and its founder shall have no non-compete obligation and are free to compete in the same industry or solicit key employees post-Closing.",
+        "replacement": "For a period of three (3) years following the Closing Date, Seller, its founder, and their respective affiliates shall not, directly or indirectly, engage in, invest in, or assist any business competing with the Target Company's business, nor solicit, recruit, or hire any key employees, R&D personnel, or material customers/suppliers of the Target Company.",
+        "comment_summary": "免除卖方及其创始人的交割后竞业禁止与不挖角义务，卖方在套现 100% 股权后可立即另起炉灶开展同业竞争并挖走核心团队与客户，严重摧毁买方收购获得的商誉与业务价值。",
+        "legal_basis": "《中华人民共和国民法典》第509条（诚信原则及交易目的实现）、《中华人民共和国反不正当竞争法》商业秘密与商誉保护原则及并购交易竞业限制惯例。",
+        "fallback_clause": "如卖方坚持缩短期限，竞业禁止及不挖角核心人员/客户期限至少应维持交割后 2 年（且覆盖核心业务地域范围），并在违约时赋予买方禁令救济与全额违约赔偿权。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

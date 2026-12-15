@@ -1,0 +1,16 @@
+case_id: com_05_vendor_stance_procurement
+title: 买方强势采购模板（供应商法务视角）
+docx_file: com_05_vendor_stance_procurement.docx
+playbook_id: commercial_saas_dpa
+stance: vendor
+language: zh
+expected_rules:
+- rule_id: COM-09
+  severity: CRITICAL
+  clause_hint: 无限连带赔偿 + 不设上限 + 利润与间接损失
+- rule_id: COM-10
+  severity: HIGH
+  clause_hint: 底层平台、代码与算法模型归客户所有
+compliant_decoys:
+- rule_id: COM-04
+  reason: 24小时通知且属客户视角规则

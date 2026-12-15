@@ -1,0 +1,25 @@
+case_id: pe_03_zh_series_a_sha
+title: 中文 A 轮增资及股东协议（公司方审阅）
+docx_file: pe_03_zh_series_a_sha.docx
+playbook_id: pe_vc_ts_sha
+stance: company
+language: zh
+expected_rules:
+- rule_id: TS-01
+  severity: HIGH
+  clause_hint: 2 倍清算优先并参与剩余分配
+- rule_id: TS-02
+  severity: HIGH
+  clause_hint: 完全棘轮且不豁免 ESOP
+- rule_id: TS-05
+  severity: HIGH
+  clause_hint: 10万元日常经营需每位投资人一票否决
+- rule_id: TS-07
+  severity: HIGH
+  clause_hint: 1元没收全部股权 + 5年无补偿竞业限制
+- rule_id: TS-08
+  severity: MEDIUM
+  clause_hint: 禁止关联方/家族信托转让且90天ROFR
+compliant_decoys:
+- rule_id: TS-04
+  reason: 明确在递交 A1 前终止撤资权、上市时终止其他特殊权利

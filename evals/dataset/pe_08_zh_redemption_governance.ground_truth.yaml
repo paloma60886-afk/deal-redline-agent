@@ -1,0 +1,19 @@
+case_id: pe_08_zh_redemption_governance
+title: 中文 B 轮补充协议（回购连带责任、领售权、排他期）
+docx_file: pe_08_zh_redemption_governance.docx
+playbook_id: pe_vc_ts_sha
+stance: company
+language: zh
+expected_rules:
+- rule_id: TS-03
+  severity: CRITICAL
+  clause_hint: 15% 复利 + 创始人个人无限连带责任
+- rule_id: TS-06
+  severity: HIGH
+  clause_hint: 任一投资人无论估值高低强制出售公司
+- rule_id: TS-10
+  severity: MEDIUM
+  clause_hint: 90 天排他期 + 无论交割均承担无上限费用
+compliant_decoys:
+- rule_id: TS-04
+  reason: 递交 A1 前终止撤资权、上市时终止其余特殊权利，符合港交所指引

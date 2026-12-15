@@ -1,0 +1,33 @@
+case_id: real_03_enterprise_ai_saas_dpa_en
+title: Enterprise AI SaaS & DPA Agreement (Indirect Telemetry & Cap Traps, Customer
+  Stance)
+docx_file: real_03_enterprise_ai_saas_dpa_en.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: en
+expected_rules:
+- rule_id: COM-02
+  severity: CRITICAL
+  clause_hint: '2.1: extract weights/embeddings/ML parameters to refine foundation
+    models'
+- rule_id: COM-03
+  severity: CRITICAL
+  clause_hint: '2.2: delegate globally without advance notice + retain copies indefinitely'
+- rule_id: COM-04
+  severity: HIGH
+  clause_hint: '2.3: alert within commercially reasonable period after investigation'
+- rule_id: COM-01
+  severity: CRITICAL
+  clause_hint: '3.3: 3-month fee cap covering data disclosure, confidentiality, IP'
+- rule_id: COM-06
+  severity: MEDIUM
+  clause_hint: 'Table: 24-month auto-renew, 90-day notice, prevailing list rates,
+    unilateral amendment'
+compliant_decoys:
+- rule_id: COM-05
+  reason: '3.1: custom IP assigned to Customer + uncapped 3rd-party IP indemnity'
+- rule_id: COM-07
+  reason: '3.2: SLA credits expressly non-exclusive + termination for chronic downtime'
+- rule_id: COM-08
+  reason: 'Table: termination for material breach + 60-day transition & structured
+    export'

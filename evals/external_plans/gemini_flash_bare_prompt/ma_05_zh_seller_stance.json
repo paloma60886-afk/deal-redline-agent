@@ -1,0 +1,47 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_05_zh_seller_stance.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "seller",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "MA-09",
+        "rule_title": "MA-09",
+        "risk_level": "CRITICAL",
+        "stance": "seller",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "卖方在本协议项下作出的全部陈述与保证在交割后永久有效、不受任何期限限制，且卖方应承担无限连带赔偿责任，不设任何赔偿上限，赔偿范围包括买方全部间接损失、预期利润损失及惩罚性赔偿。",
+        "replacement": "1.1 除卖方欺诈行为外，卖方在本协议项下的一般陈述与保证在交割后18个月内有效（基本陈述与保证及税务陈述与保证在交割后36个月或法定追诉期内有效）。除经生效判决确认的欺诈外，卖方承担的赔偿责任总额以卖方实际收到的交易对价净额为上限（一般陈述违约赔偿上限为交易对价的20%），且卖方不对买方的间接损失、预期利润损失、商誉减损或惩罚性赔偿承担责任。",
+        "comment_summary": "陈述与保证生存期无限制、卖方承担无限连带赔偿且涵盖间接损失与惩罚性赔偿，使卖方在交割后持续暴露于超出交易对价的敞口中。",
+        "legal_basis": "《中华人民共和国民法典》第584条（违约赔偿损失的可预见性规则）及并购交易市场惯例",
+        "fallback_clause": "一般陈述与保证生存期设为24个月，一般违约赔偿上限设为交易对价的30%，基本陈述与保证上限设为实际收到的交易对价总额，仍排除惩罚性赔偿及远期间接损失。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "MA-10",
+        "rule_title": "MA-10",
+        "risk_level": "HIGH",
+        "stance": "seller",
+        "action": "replace",
+        "para_id": "P006",
+        "quote": "本协议项下重大不利变化（MAC）包括宏观经济下行、行业整体周期波动及公开市场变化；且买方履行交割义务以买方成功取得外部银行并购贷款融资为前提（融资先决条件）。",
+        "replacement": "2.1 本协议项下“重大不利变化（MAC）”不包括因宏观经济状况变化、行业整体周期波动、金融或公开市场变动导致的事件，除非该等事件对目标公司造成相较于同行业可比企业不成比例的重大不利影响。买方履行交割义务不以取得外部银行贷款或任何第三方融资为先决条件。",
+        "comment_summary": "将宏观经济与行业系统性风险纳入MAC定义且设置买方融资先决条件，实质上赋予买方在签约后单方无成本退出的选择权，严重损害交易确定性。",
+        "legal_basis": "《中华人民共和国民法典》第136条、第509条（诚实信用与合同履行原则）及并购交割确定性惯例",
+        "fallback_clause": "仅当宏观或行业变动对目标公司产生显著不成比例影响时方构成MAC；若买方坚持融资条件，则融资失败导致不交割时买方须向卖方支付反向分手费（Reverse Break-up Fee）。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+case_id: com_01_zh_ai_saas_dpa
+title: 中文 AI SaaS 采购与数据处理协议（客户方审阅）
+docx_file: com_01_zh_ai_saas_dpa.docx
+playbook_id: commercial_saas_dpa
+stance: customer
+language: zh
+expected_rules:
+- rule_id: COM-02
+  severity: CRITICAL
+  clause_hint: 永久授权并使用客户/脱敏数据训练大模型
+- rule_id: COM-03
+  severity: CRITICAL
+  clause_hint: 无需同意转委托第三方 + 境外传输 + 无义务删除
+- rule_id: COM-01
+  severity: CRITICAL
+  clause_hint: 赔偿上限仅 1 个月服务费且无数据/IP 例外
+- rule_id: COM-04
+  severity: HIGH
+  clause_hint: 安全事件仅在合理时间内尽快通知
+compliant_decoys:
+- rule_id: COM-08
+  reason: 已约定不少于 60 日过渡期支持与导出格式

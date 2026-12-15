@@ -1,0 +1,77 @@
+{
+  "_benchmark_meta": {
+    "provider": "antigravity-subagent",
+    "model": "gemini-flash-bare-prompt",
+    "latency_ms": 7666.67
+  },
+  "plan": {
+    "contract_path": "evals\\dataset\\ma_07_en_crossborder_buyer.docx",
+    "playbook_id": "cn_ma_spa",
+    "stance": "buyer",
+    "author": "Gemini Flash (Bare Prompt)",
+    "initials": "GF",
+    "generated_at": "2026-12-07T00:10:50Z",
+    "findings": [
+      {
+        "finding_id": "G001",
+        "rule_id": "MA-01",
+        "rule_title": "MA-01",
+        "risk_level": "HIGH",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "P004",
+        "quote": "All representations are qualified solely to Seller's actual knowledge only, and Buyer waives any claim for matters known or disclosed in due diligence (anti-sandbagging).",
+        "replacement": "1.1 Fundamental Warranties shall not be qualified by Seller's knowledge; any knowledge qualifier on Business Warranties shall mean Seller's actual knowledge after due and diligent inquiry of senior management and key operational personnel of the Target Company. Buyer's rights to indemnification shall not be affected by any investigation or knowledge obtained during due diligence, except for matters fairly and specifically disclosed in the Disclosure Letter (pro-sandbagging).",
+        "comment_summary": "全部陈述均受限于卖方“实际知悉”且包含反沙袋条款，严重削弱买方在交割后对未充分披露瑕疵或尽调发现问题但未获书面免责事项的追偿权。",
+        "legal_basis": "《中华人民共和国民法典》第577条及跨境/境内并购中风险分配惯例",
+        "fallback_clause": "保留“合理查询后的知悉（constructive knowledge）”标准，允许买方就尽调发现但明确列入交割后赔偿特别承诺（Specific Indemnity）的事项继续追偿。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G002",
+        "rule_id": "MA-02",
+        "rule_title": "MA-02",
+        "risk_level": "CRITICAL",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "P005",
+        "quote": "Seller's aggregate liability shall not exceed 5% of the Purchase Price, subject to a true deductible basket (only for losses in excess of 2%), including Fundamental Warranties with no carve-out for fraud.",
+        "replacement": "1.2 Seller's aggregate liability for Business Warranties shall not exceed 25% of the Purchase Price, subject to a tipping basket of 0.5% of the Purchase Price (whereby Seller is liable from the first dollar once exceeded). Fundamental Warranties and Tax Warranties shall be capped at 100% of the Purchase Price and shall not be subject to any basket. Nothing herein shall limit Seller's liability in the event of fraud, willful misconduct, or intentional misrepresentation.",
+        "comment_summary": "5%总赔付上限过低、2%绝对免赔额门槛过高，且将基本陈述纳入低上限并排除欺诈豁免，导致买方在权属瑕疵或卖方欺诈时无法获得充分救济。",
+        "legal_basis": "《中华人民共和国民法典》第506条（故意或重大过失造成损失免责条款无效）",
+        "fallback_clause": "一般商业陈述上限设为15%-20%，起赔点设为1% tipping basket；基本陈述与税务陈述上限设为交易价款的100%，欺诈及故意违约完全豁免任何责任上限与免赔额。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G003",
+        "rule_id": "MA-05",
+        "rule_title": "MA-05",
+        "risk_level": "CRITICAL",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "P007",
+        "quote": "Target Company shall solely bear all pre-closing tax liabilities and undisclosed historical debts, and Buyer assumes all historical social insurance shortfalls.",
+        "replacement": "2.1 Seller shall indemnify and hold harmless Buyer and the Target Company from and against all pre-Closing tax liabilities, undisclosed historical debts, off-balance-sheet liabilities, and any historical social insurance or housing provident fund shortfalls attributable to periods prior to the Closing Date, without regard to any basket or knowledge qualifier.",
+        "comment_summary": "交割前税务责任、未披露历史债务及历史社保欠缴均由目标公司或买方承担，导致买方为卖方历史经营期间的合规与税务欠账买单。",
+        "legal_basis": "《中华人民共和国税收征收管理法》《中华人民共和国社会保险法》及股权并购交割前负债归属原则",
+        "fallback_clause": "就已知特定历史社保及税务风险设立专项赔偿承诺（Specific Indemnity），并在交割对价中按测算敞口直接扣减或留存专项托管款。",
+        "confidence": 0.85
+      },
+      {
+        "finding_id": "G004",
+        "rule_id": "MA-07",
+        "rule_title": "MA-07",
+        "risk_level": "CRITICAL",
+        "stance": "buyer",
+        "action": "replace",
+        "para_id": "P008",
+        "quote": "Buyer shall pay 100% of the Purchase Price upon signing without any escrow or holdback prior to AMR registration.",
+        "replacement": "2.2 Buyer shall pay 70% of the Purchase Price upon satisfaction of all Closing Conditions and completion of AMR registration of the share transfer, 20% upon post-Closing handover of corporate seals, licenses, and financial records, and 10% into a joint escrow account to be held for 12-18 months post-Closing as security for Seller's indemnification obligations.",
+        "comment_summary": "签约即支付100%价款且无任何工商变更衔接及托管安排，一旦卖方不配合办理市监局（AMR）变更登记或存在交割前债务，买方将丧失价款控制权。",
+        "legal_basis": "《中华人民共和国公司法》股权变更登记规则及并购交易价款分期与托管机制",
+        "fallback_clause": "买方可在市监局变更登记完成日支付85%-90%价款，剩余10%-15%作为托管金（Escrow）于交割后12个月无未决索赔后释放。",
+        "confidence": 0.85
+      }
+    ]
+  }
+}
